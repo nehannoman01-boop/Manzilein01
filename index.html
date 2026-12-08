@@ -764,23 +764,23 @@ var POWERS=[
 ];
 var powerById={};POWERS.forEach(function(p){powerById[p.id]=p});
 var QUESTIONS=[
- {name:"The Talking Clock",type:"Riddle",q:"\u201CI have hands but I cannot clap. I have a face but I cannot smile. What am I?\u201D",options:["A mirror","A clock","A doll","A photograph"],answer:1},
- {name:"Spider Maths",type:"Brain Question",q:"Three spiders are sitting on a wall. How many legs do they have altogether?",options:["18 legs","21 legs","24 legs","30 legs"],answer:2},
- {name:"Letter Count",type:"Brain Question",q:"How many letters are there in the word MANZILEIN?",options:["9 letters","7 letters","8 letters","10 letters"],answer:0},
- {name:"The Team Chant",type:"Brain Question",q:"A short song that a team sings together, again and again, to cheer itself on is called a\u2026",options:["A whisper","A solo","A secret","A chant"],answer:3},
- {name:"Keys Without Doors",type:"Riddle",q:"\u201CI have many keys, but not one of them can open a door. What am I?\u201D",options:["A piano","A keychain","A lock","A treasure chest"],answer:0},
- {name:"The Missing Month",type:"Brain Question",q:"Which month of the year comes right after June?",options:["May","July","August","April"],answer:1},
- {name:"Nature Hunt",type:"Brain Question",q:"Which of these is NOT a natural thing you would find fallen on the ground?",options:["A leaf","A stone","A twig","A plastic bottle"],answer:3},
- {name:"Backward Count",type:"Brain Question",q:"Counting backwards from 20 \u2014 which number comes right after 14?",options:["15","16","13","12"],answer:2},
- {name:"The Runner",type:"Riddle",q:"\u201CI run all day but I never get tired, and I never leave my bed. What am I?\u201D",options:["A river","A train","A cheetah","A clock"],answer:0},
- {name:"Silent Statues",type:"Brain Question",q:"The whole team freezes like statues for one full minute. How many seconds is that?",options:["30 seconds","60 seconds","45 seconds","100 seconds"],answer:1},
- {name:"Colour Mix-Up",type:"Brain Question",q:"What colour do you get when you mix blue paint and yellow paint?",options:["Purple","Orange","Brown","Green"],answer:3},
- {name:"The Final Key",type:"Final Riddle",q:"\u201CThe more of me you take, the more you leave behind. What am I?\u201D",options:["Shadows","Coins","Footsteps","Maps"],answer:2}
+ {name:"Ismaili Dua",type:"Religious",q:"Name any 3 surahs which are recited in the Ismaili Dua.",options:["Surah Fatiha, Surah Yaseen, Surah Maida","Surah Fatiha, Surah Rahman, Surah Mulk","Surah Nisa, Surah Kahf, Surah Ikhlas","Surah Anfaal, Surah Baqarah, Surah Rahman"],answer:0},
+ {name:"Ya Ali Bilutfika Adrikni",type:"Religious",q:"What is the meaning of 'Ya Ali bilutfika adrikni'?",options:["Ya Ali, mujhe duniya ki dolat ata farma","Ya Ali, apne lutf o inayat se meri imdad ke liye pohonch","Ya Ali, mujhe har jung mein fatah de","Ya Ali, mujhe lambi umar ata kar"],answer:1},
+ {name:"Morning JK Rituals",type:"Religious",q:"Which of these rituals is not performed every morning in JK?",options:["Venti","Nandi","Aab-e-Shifa","Ashajee"],answer:3},
+ {name:"Shah Jo Didar",type:"Religious",q:"What is the meaning of 'Shah jo Didar'?",options:["Imam ki salamati ki dua","Shah se mulaqat ki ijazat","Shah ka Didar","Jamat ki khidmat ka mauqa"],answer:2},
+ {name:"13 Hearts",type:"Hard Riddle",q:"What has 13 hearts but no other organs?",options:["An octopus","A calendar","A deck of cards","A hospital"],answer:2},
+ {name:"Cities Without Houses",type:"Hard Riddle",q:"I have cities but no houses, forests but no trees, and rivers without water. What am I?",options:["A painting","The moon","A dream","A map"],answer:3},
+ {name:"28 Days",type:"Hard Riddle",q:"How many months of the year have 28 days?",options:["Only 1","Only 2","All 12","None"],answer:2},
+ {name:"Keys Without a Lock",type:"Hard Riddle",q:"I have keys but I can't open a lock. Who am I?",options:["A piano","A keychain","A lock","A treasure chest"],answer:0},
+ {name:"Share and Lose",type:"Final Riddle",q:"If you have me, you want to share me. But if you share me, you lose me. What am I?",options:["A gift","Money","A secret","A story"],answer:2},
+ {name:"Used by Others",type:"Final Riddle",q:"What belongs to you, but other people use it more than you do?",options:["Your shadow","Your name","Your voice","Your money"],answer:1},
+ {name:"Flag of Italy",type:"Final Riddle",q:"The flag of Italy has 3 vertical stripes. What are the colours, from left to right?",options:["Green, White, Red","Red, White, Green","Green, White, Orange","Blue, White, Red"],answer:0},
+ {name:"The Final Question",type:"Final Riddle",q:"The day before two days after the day before tomorrow is Saturday. What day is today?",options:["Thursday","Friday","Saturday","Sunday"],answer:1}
 ];
 var LEVELS=[
- {name:'Level 1',kicker:'Level 1 of 3',btn:'Start Level 1 →',text:'The first four questions of the quiz. Settle in, read each one out loud, and decide together. Questions 1–4 of 12.'},
- {name:'Level 2',kicker:'Level 2 of 3',btn:'Start Level 2 →',text:'Level 1 cleared — four more questions in this level. Keep talking it over as a team. Questions 5–8 of 12.'},
- {name:'Final Level',kicker:'Final Level · 3 of 3',btn:'Start the Final Level →',text:'The last four questions — ending with Question 12, The Final Key. Your team needs 60% of all 12 questions correct to pass. Questions 9–12 of 12.'}
+ {name:'Level 1',kicker:'Level 1 of 3 · Religious',btn:'Start Level 1 \u2192',text:'The first four questions are religious questions. Settle in, read each one out loud, and decide together. Questions 1\u20134 of 12.'},
+ {name:'Level 2',kicker:'Level 2 of 3 · Hard Riddles',btn:'Start Level 2 \u2192',text:'Level 1 cleared \u2014 now four hard riddles. Think sideways, and talk it over as a team. Questions 5\u20138 of 12.'},
+ {name:'Final Level',kicker:'Final Level \u00b7 3 of 3',btn:'Start the Final Level \u2192',text:'The last four questions \u2014 ending with the hardest one of all. Your team needs 60% of all 12 questions correct to pass. Questions 9\u201312 of 12.'}
 ];
 
 /* ================= STATE ================= */
