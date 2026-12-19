@@ -399,6 +399,145 @@ h1,h2,h3,.display{font-family:"Bricolage Grotesque","Outfit",sans-serif}
 #effectBanner b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block}
 #effectBanner span{color:#ffd9cc}
 footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;position:relative;z-index:1}
+/* ---------- voice chat (test build) ---------- */
+#voiceBar{position:fixed;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(94vw,680px);
+  background:linear-gradient(180deg,rgba(61,39,18,.97),rgba(36,20,7,.97));border:1.5px solid var(--gold);border-radius:20px;
+  padding:12px 16px;box-shadow:var(--shadow)}
+#voiceBar[hidden]{display:none}
+#voiceBar .v-dot{width:13px;height:13px;border-radius:50%;background:#a98a5f;flex:0 0 auto;transition:background .15s,box-shadow .15s}
+#voiceBar .v-dot.live{background:var(--green)}
+#voiceBar .v-dot.speaking{background:var(--green);box-shadow:0 0 0 6px rgba(143,206,110,.35)}
+#voiceBar .v-dot.muted{background:var(--red)}
+#voiceStatus{font-weight:700;color:var(--cream);flex:1 1 170px;min-width:0}
+#voiceStatus small{display:block;color:var(--muted);font-weight:600}
+#voiceBar input[type=range]{accent-color:var(--gold);width:110px}
+#voiceBar .v-vol{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.85rem;font-weight:700}
+.sound-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:560px){.sound-grid{grid-template-columns:1fr}}
+.sound-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sound-row label{font-weight:800;color:var(--gold2);flex:1 1 150px}
+.sound-row input[type=range]{accent-color:var(--gold);flex:1 1 140px;min-height:44px}
+.voice-team-list{display:grid;gap:9px;margin-top:6px}
+.voice-team{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#1c1107;flex-wrap:wrap}
+.voice-team .name{font-weight:800;flex:1;min-width:120px}
+.voice-team .v-state{color:var(--muted);font-size:.88rem;font-weight:700}
+.voice-team .v-state.on{color:#bde8ab}
+.voice-team .v-state.muted{color:#ffb59a}
+.v-speak{width:12px;height:12px;border-radius:50%;background:#5a3d16;flex:0 0 auto;transition:background .15s,box-shadow .15s}
+.v-speak.speaking{background:var(--green);box-shadow:0 0 0 5px rgba(143,206,110,.35)}
+/* ---------- upgrade v2: agent / pov / chat / race / drama ---------- */
+.join-card.agent{grid-column:1/-1;background:linear-gradient(165deg,#17121f,#0b0812 65%);border-color:#3d2c5c;color:#e9e2f7;animation:cardInR .8s .85s cubic-bezier(.2,.9,.25,1.15) both}
+.join-card.agent:hover,.join-card.agent:focus-visible{border-color:#9a7bd8}
+.join-card.agent .join-icon{background:radial-gradient(circle at 34% 28%,#2a1e45,#120b20);border-color:#9a7bd8;color:#cdbcf2}
+.join-card.agent p{color:#b3a6cf}
+.join-card.agent .join-cta{background:linear-gradient(180deg,#4a3577,#2c1d4d);color:#efe9ff;box-shadow:0 10px 26px rgba(90,60,160,.35)}
+.up-input{width:100%;min-height:52px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:#1c1107;color:var(--cream)}
+.up-input:focus{outline:none;border-color:var(--gold)}
+select.up-input{appearance:none}
+.up-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.up-row .up-input{flex:1 1 150px;width:auto}
+.up-presets{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.pov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;margin-top:6px}
+.pov-card{border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;background:#1c1107;transition:border-color .3s}
+.pov-card.punish{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,90,60,.25)}
+.pov-card.done{border-color:var(--green)}
+.pov-card .pov-name{font-weight:800;font-size:1.08rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pov-meta{color:var(--muted);font-size:.92rem;margin-top:5px;line-height:1.5}
+.pov-meta b{color:var(--cream)}
+.pov-prog{height:9px;border-radius:99px;background:#33200d;margin-top:9px;overflow:hidden}
+.pov-prog i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--ember),var(--gold));transform-origin:left center;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.9,.25,1);will-change:transform}
+.pov-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#notifStack{position:fixed;top:14px;right:14px;z-index:88;display:grid;gap:9px;width:min(92vw,360px);pointer-events:none}
+.notif{background:linear-gradient(180deg,rgba(61,39,18,.98),rgba(36,20,7,.98));border:1.5px solid var(--gold);border-radius:16px;
+  padding:12px 15px;box-shadow:var(--shadow);font-weight:700;animation:notifIn .45s cubic-bezier(.2,.9,.3,1.3) both}
+.notif small{display:block;color:var(--muted);font-weight:600}
+.notif.bad{border-color:var(--red)} .notif.good{border-color:var(--green)} .notif.agent{border-color:#9a7bd8}
+@keyframes notifIn{from{opacity:0;transform:translate3d(40px,0,0) scale(.96)}to{opacity:1;transform:none}}
+.notif.out{transition:opacity .4s,transform .4s;opacity:0;transform:translate3d(40px,0,0)}
+#dramaOverlay,#announceOverlay,#countOverlay{position:fixed;inset:0;z-index:86;display:grid;place-items:center;pointer-events:none;padding:20px;text-align:center}
+#dramaOverlay .drama-card,#announceOverlay .drama-card{background:rgba(20,11,4,.82);border:2px solid var(--gold);border-radius:28px;
+  padding:30px 44px;box-shadow:var(--shadow);max-width:min(94vw,760px);animation:dramaIn .5s cubic-bezier(.2,.9,.3,1.35) both}
+#dramaOverlay h2,#announceOverlay h2{margin:0;font-size:clamp(1.9rem,7vw,3.6rem);line-height:1.05}
+#dramaOverlay p,#announceOverlay p{margin:8px 0 0;color:var(--gold2);font-weight:700;font-size:clamp(1rem,3.4vw,1.3rem)}
+@keyframes dramaIn{0%{opacity:0;transform:scale(.7) translateY(30px)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.drama-out{transition:opacity .45s,transform .45s;opacity:0 !important;transform:scale(.94) translateY(-14px)}
+#hitFlash{position:fixed;inset:0;z-index:85;pointer-events:none;background:radial-gradient(circle,transparent 40%,rgba(255,40,20,.55) 100%);opacity:0}
+#hitFlash.go{animation:hitFlash .9s ease-out both}
+@keyframes hitFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+body.hit-shake #app{animation:hitShake .55s ease}
+@keyframes hitShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+#pingFlash{position:fixed;inset:0;z-index:85;pointer-events:none;border:6px solid var(--gold);border-radius:8px;opacity:0;box-sizing:border-box}
+#pingFlash.go{animation:pingFlash 1.4s ease-out both}
+@keyframes pingFlash{0%{opacity:0}15%{opacity:1}45%{opacity:.25}70%{opacity:.9}100%{opacity:0}}
+#countOverlay .count-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(6rem,26vw,13rem);
+  color:var(--gold2);text-shadow:0 0 70px rgba(240,184,74,.55);animation:dramaIn .45s cubic-bezier(.2,.9,.3,1.35) both;line-height:1}
+#raceBar{padding:12px 18px 13px;border-top:1px solid var(--line);background:rgba(28,17,7,.4)}
+#raceBar[hidden]{display:none}
+#raceBar .race-title{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--gold2);margin-bottom:7px}
+.race-lane{display:flex;align-items:center;gap:8px;margin:4px 0}
+.race-lane .r-name{flex:0 0 84px;font-weight:800;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.race-lane.me .r-name{color:var(--gold2)}
+.race-track{flex:1;height:10px;border-radius:99px;background:#33200d;position:relative;overflow:visible}
+.race-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--ember),var(--gold));transform-origin:left center;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.9,.25,1);will-change:transform}
+.race-lane .r-q{flex:0 0 48px;font-weight:800;font-size:.8rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+#chatToggle{position:fixed;right:16px;z-index:72;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-radius:999px;padding:13px 20px;font-weight:800;border:1.5px solid var(--gold);color:var(--cream);
+  background:linear-gradient(180deg,rgba(61,39,18,.98),rgba(36,20,7,.98));box-shadow:var(--shadow)}
+#chatToggle[hidden]{display:none}
+#chatBadge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;font-size:.78rem;padding:0 6px;margin-left:7px}
+#chatDrawer{position:fixed;right:16px;z-index:73;width:min(94vw,400px);bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,#2e1c0c,#1e1206);border:1.5px solid var(--gold);border-radius:22px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden;animation:screenIn .4s cubic-bezier(.2,.9,.25,1) both}
+#chatDrawer[hidden]{display:none}
+.chat-head{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.chat-head .spacer{flex:1}
+#chatMsgs{overflow:auto;padding:12px 14px;display:grid;gap:9px;max-height:min(46vh,420px);min-height:150px;align-content:start}
+.chat-msg{background:#1c1107;border:1px solid var(--line);border-radius:14px;padding:8px 12px;max-width:92%}
+.chat-msg.mine{justify-self:end;border-color:var(--gold)}
+.chat-msg.host{border-color:var(--gold);background:linear-gradient(180deg,#3d2a10,#2a1a08)}
+.chat-msg.agent{border-color:#9a7bd8;background:#171126}
+.chat-msg.system{justify-self:center;background:transparent;border:0;color:var(--muted);font-weight:800;text-align:center}
+.chat-msg .c-name{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--gold2);display:flex;gap:8px;align-items:center}
+.chat-msg.agent .c-name{color:#cdbcf2}
+.chat-msg .c-text{word-break:break-word}
+.chat-del{background:none;border:0;color:var(--red);font-weight:800;padding:2px 4px;min-height:0;margin-left:auto}
+.chat-form{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;min-height:48px;padding:9px 14px;border-radius:13px;border:1.5px solid var(--line);background:#1c1107;color:var(--cream)}
+#privBanner{position:fixed;left:50%;transform:translateX(-50%);z-index:74;top:14px;width:min(94vw,620px);
+  background:linear-gradient(180deg,rgba(42,30,70,.98),rgba(24,16,44,.98));border:1.5px solid #9a7bd8;border-radius:18px;
+  padding:13px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:800}
+#privBanner[hidden]{display:none}
+#taskCard{position:fixed;left:16px;z-index:74;width:min(94vw,400px);bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,#241740,#150e28);border:2px solid #9a7bd8;border-radius:22px;padding:18px;box-shadow:var(--shadow);
+  animation:screenIn .45s cubic-bezier(.2,.9,.3,1.25) both}
+#taskCard[hidden]{display:none}
+#taskCard h3{margin:2px 0 6px;font-size:1.35rem}
+#taskCard .task-kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#cdbcf2;font-weight:800}
+#taskCard .task-timer{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:#e9e2f7;font-variant-numeric:tabular-nums}
+#taskCardClose{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid #9a7bd8;
+  background:#171126;color:#e9e2f7;font-weight:800;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:transform .18s ease,opacity .18s ease}
+#taskCardClose:active{transform:scale(.92)}
+#taskCard{transition:opacity .25s ease,transform .25s ease}
+#taskCard.leaving{opacity:0;transform:translateY(14px)}
+#taskPill{position:fixed;left:16px;z-index:74;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-radius:999px;padding:12px 18px;font-weight:800;border:1.5px solid #9a7bd8;color:#e9e2f7;cursor:pointer;
+  background:linear-gradient(180deg,#241740,#150e28);box-shadow:var(--shadow);font-variant-numeric:tabular-nums;
+  transition:transform .18s ease,opacity .18s ease}
+#taskPill:active{transform:scale(.96)}
+#taskPill[hidden]{display:none}
+#podiumOverlay{position:fixed;inset:0;z-index:89;display:grid;place-items:center;padding:20px;background:rgba(10,6,2,.72)}
+#podiumOverlay[hidden]{display:none}
+.podium-card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--gold);border-radius:30px;
+  padding:34px 40px;text-align:center;box-shadow:var(--shadow);max-width:min(94vw,680px);width:100%;animation:dramaIn .6s cubic-bezier(.2,.9,.3,1.3) both}
+.podium-row{display:flex;align-items:center;gap:14px;justify-content:center;margin:13px 0;font-weight:800}
+.podium-row .medal{font-size:2rem}
+.podium-row .p-name{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.4rem,5vw,2.1rem)}
+.podium-row.first .p-name{color:var(--gold2);font-size:clamp(1.8rem,6.4vw,2.7rem)}
+.agent-team{border:1.5px solid #3d2c5c;border-radius:18px;padding:15px 16px;background:#120d1e;margin-top:12px}
+.agent-task{border:1.5px solid #9a7bd8;border-radius:16px;padding:13px 15px;background:#171126;margin-top:11px}
+@media(max-width:640px){.race-lane .r-name{flex-basis:72px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.01s !important}
   #rays,.glow-orb{display:none}
@@ -446,6 +585,12 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
         <p>Your team name plus the lobby code from your host — you land in their lobby and the wheel spins itself to grant your team's superpower.</p>
         <span class="join-cta">Join the lobby <span data-icon="arrow"></span></span>
       </button>
+          <button class="join-card agent" id="joinAgentBtn" type="button">
+        <span class="join-icon" data-icon="compass"></span>
+        <h2>Join as Secret Agent</h2>
+        <p>Move in the shadows. Speak to any team in secret, set them hidden tasks against the clock, and reward them with powers and points — revealed, or a mystery until the moment you grant it.</p>
+        <span class="join-cta">Enter the shadows <span data-icon="arrow"></span></span>
+      </button>
     </div>
     <p class="foot-note">Classes 4–7 teams and their mentors · Mini JK · may the best team find the treasure.</p>
   </section>
@@ -480,6 +625,21 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
     <input class="big-input lobby-code-input" id="lobbyCodeInput" type="text" maxlength="7" placeholder="Enter lobby code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
     <div class="gate-error" id="joinError" aria-live="polite"></div>
     <button class="btn ember wide" id="joinLobbyBtn" type="button">Join the Lobby</button>
+  </section>
+
+  <section id="screen-agentgate" class="screen gate">
+    <button class="back-btn" type="button" data-back><span data-icon="back"></span> Back</button>
+    <div class="sec-kicker">Secret Agent access</div>
+    <h2>Prove you belong in the shadows</h2>
+    <p class="sub">Your name (only the host sees it), the lobby code, and the Secret Agent code. Teams will only ever see “Secret Agent”.</p>
+    <label class="join-label" for="agentNameInput">Your name (host only)</label>
+    <input class="big-input" id="agentNameInput" type="text" maxlength="32" placeholder="e.g. Agent Zara" autocomplete="off">
+    <label class="join-label" for="agentLobbyInput">Lobby code</label>
+    <input class="big-input lobby-code-input" id="agentLobbyInput" type="text" maxlength="7" placeholder="Enter lobby code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <label class="join-label" for="agentCodeInput">Secret Agent code</label>
+    <input class="big-input" id="agentCodeInput" type="password" maxlength="12" placeholder="Agent code" autocomplete="off" autocapitalize="characters">
+    <div class="gate-error" id="agentError" aria-live="polite"></div>
+    <button class="btn wide" id="agentJoinBtn" type="button">Slip into the lobby</button>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -542,12 +702,12 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
       <section id="screen-quiz" class="screen">
         <div class="panel">
           <div class="sec-kicker">Round 3 · The Quiz</div>
-          <h2 class="sec-title">Twelve questions. Three levels.</h2>
-          <p class="sec-sub">Level 1, Level 2 and the Final Level — four questions each. Nobody knows the answers, not even the mentors.</p>
+          <h2 class="sec-title">Twenty questions. Five levels.</h2>
+          <p class="sec-sub">Five levels, four questions each — Level 4 is the Mentor Level, and Level 5 is the toughest, ending with the Final Key. Nobody knows the answers, not even the mentors.</p>
           <div class="rules">
             <div class="rule"><span class="rn">1</span><p><strong>Two attempts per question.</strong> A wrong answer does not move you on.</p></div>
             <div class="rule"><span class="rn">2</span><p><strong>Two wrong = FAILED.</strong> Whole team, mentors included, stands on <strong>one leg for 60 seconds</strong>.</p></div>
-            <div class="rule"><span class="rn">3</span><p><strong>Pass mark 60%</strong> — at least <strong>8 of 12 correct</strong> reveals the treasure's location.</p></div>
+            <div class="rule"><span class="rn">3</span><p><strong>Pass mark 60%</strong> — at least <strong>12 of 20 correct</strong> reveals the treasure's location.</p></div>
             <div class="rule"><span class="rn">4</span><p><strong>Points:</strong> 100 for a first-try answer, 50 on the second attempt. Watch the leaderboard climb.</p></div>
           </div>
           <div id="quizBody">
@@ -585,7 +745,7 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
               <p class="big-result" id="resultTitle"></p>
               <p style="color:var(--muted);max-width:32rem;margin:0 auto" id="resultText"></p>
               <div class="score-row">
-                <div class="score-cell"><b id="resSolved">0 / 12</b><span>questions correct</span></div>
+                <div class="score-cell"><b id="resSolved">0 / 20</b><span>questions correct</span></div>
                 <div class="score-cell"><b id="resPct">0%</b><span>correct · 60% to pass</span></div>
                 <div class="score-cell"><b id="resPoints">0</b><span>quiz points</span></div>
               </div>
@@ -623,6 +783,45 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
       </section>
 
       <!-- HOST -->
+      <section id="screen-agent" class="screen">
+        <div class="panel" style="border-color:#3d2c5c">
+          <div class="sec-kicker" style="color:#cdbcf2">Secret Agent dashboard</div>
+          <h2 class="sec-title">You move unseen.</h2>
+          <p class="sec-sub">Talk to any team privately, send secret tasks with a timer, and grant powers or points — revealed or mystery.
+            The host sees you and stays in charge. Tap <strong>Join voice</strong> below so teams can hear you.</p>
+          <div id="agentTeams"></div>
+        </div>
+        <div class="panel hidden" id="agentTaskPanel" style="border-color:#9a7bd8">
+          <div class="sec-kicker" style="color:#cdbcf2">Secret task</div>
+          <h3 class="sec-title" style="font-size:1.7rem" id="agentTaskTitle">Send a secret task</h3>
+          <label class="join-label" for="taskTextInput">Task for the team</label>
+          <input class="up-input" id="taskTextInput" type="text" maxlength="220" placeholder="e.g. Get your whole team to sing the first line of a Ginan together">
+          <div class="up-row">
+            <input class="up-input" id="taskMinsInput" type="number" min="0" max="30" value="3" aria-label="Task minutes">
+            <span style="font-weight:800;color:var(--muted)">minutes</span>
+            <input class="up-input" id="taskSecsInput" type="number" min="0" max="59" value="0" aria-label="Task seconds">
+            <span style="font-weight:800;color:var(--muted)">seconds</span>
+          </div>
+          <div class="up-row">
+            <select class="up-input" id="taskPowerSelect" aria-label="Reward superpower"></select>
+            <input class="up-input" id="taskPointsInput" type="number" min="0" max="5000" value="0" aria-label="Reward points">
+            <span style="font-weight:800;color:var(--muted)">reward points</span>
+          </div>
+          <div class="up-row">
+            <label style="font-weight:800;display:flex;gap:8px;align-items:center"><input type="radio" name="taskReveal" value="reveal" checked> Reveal reward to team</label>
+            <label style="font-weight:800;display:flex;gap:8px;align-items:center"><input type="radio" name="taskReveal" value="mystery"> Mystery reward</label>
+          </div>
+          <div class="up-row">
+            <button class="btn" id="taskSendBtn" type="button">Send secret task</button>
+            <button class="btn ghost" id="taskCancelBtn" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="panel" style="border-color:#3d2c5c">
+          <div class="sec-kicker" style="color:#cdbcf2">Your secret tasks</div>
+          <h3 class="sec-title" style="font-size:1.7rem">Tasks in play</h3>
+          <div id="agentTasks"><p style="color:var(--muted)">No secret tasks yet — send one to a team above.</p></div>
+        </div>
+      </section>
       <section id="screen-host" class="screen">
         <div class="panel">
           <div class="sec-kicker">Host control room</div>
@@ -657,6 +856,61 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
             <button class="btn small ghost" id="downloadBtn" type="button">Download index.html</button>
           </div>
         </div>
+        <div class="panel" id="hostStagePanel">
+          <div class="sec-kicker">Stage controls</div>
+          <h3 class="sec-title" style="font-size:1.8rem">Announcements, points &amp; finale</h3>
+          <p class="sec-sub">Big announcements land on every screen. Grant points for anything — a challenge won, a facilitator made to laugh — with a blast everyone sees.</p>
+          <div class="up-presets">
+            <button class="btn small" type="button" data-announce="⏸ HALF TIME">Half Time</button>
+            <button class="btn small" type="button" data-announce="⏰ 10 MINUTES LEFT">10 mins left</button>
+            <button class="btn small" type="button" data-announce="⏰ 5 MINUTES LEFT">5 mins</button>
+            <button class="btn small" type="button" data-announce="⏰ 2 MINUTES LEFT">2 mins</button>
+            <button class="btn small" type="button" data-announce="⏰ 1 MINUTE LEFT">1 min</button>
+            <button class="btn small" type="button" data-announce="⏰ 30 SECONDS LEFT">30 secs</button>
+            <button class="btn small ember" type="button" id="countdownBtn">Countdown 10 → 0</button>
+            <button class="btn small ghost" type="button" id="pingBtn">🔔 Attention ping</button>
+            <button class="btn small ghost" type="button" id="podiumBtn">🏆 Results podium</button>
+          </div>
+          <div class="up-row">
+            <select class="up-input" id="grantTeamSelect" aria-label="Team to grant points"></select>
+            <input class="up-input" id="grantAmountInput" type="number" min="-5000" max="5000" value="200" aria-label="Points amount">
+            <input class="up-input" id="grantReasonInput" type="text" maxlength="80" placeholder="Reason (optional) — e.g. Made the facilitator laugh">
+            <button class="btn" id="grantBtn" type="button">Grant points</button>
+          </div>
+        </div>
+        <div class="panel" id="povPanel">
+          <div class="sec-kicker">Live team POV</div>
+          <h3 class="sec-title" style="font-size:1.8rem">Every team's screen, live</h3>
+          <p class="sec-sub">Level, question, attempts, points and status for every team — updated the moment anything changes. Talk to any team privately from their card.</p>
+          <div class="pov-grid" id="povGrid"></div>
+        </div>
+        <div class="panel" id="agentsPanel" style="border-color:#3d2c5c">
+          <div class="sec-kicker" style="color:#cdbcf2">Secret Agents</div>
+          <h3 class="sec-title" style="font-size:1.8rem">Agents in your lobby</h3>
+          <p class="sec-sub">Agents can talk secretly to teams and set secret tasks. You stay most powerful — mute or remove any agent at any time.</p>
+          <div id="hostAgents"><p style="color:var(--muted)">No Secret Agents yet.</p></div>
+        </div>
+        <div class="panel" id="soundPanel">
+          <div class="sec-kicker">Sound · Voice chat</div>
+          <h3 class="sec-title" style="font-size:1.8rem">Control every voice</h3>
+          <p class="sec-sub">Tap <strong>Join voice</strong> in the bar below first. Then mute any team, mute everyone at once,
+            and set how loud teams hear each other. A team you mute sees “Muted by host” and cannot unmute until you release them.</p>
+          <div class="sound-grid">
+            <div class="sound-row">
+              <button class="btn small danger" id="voiceMuteAllBtn" type="button">Mute all teams</button>
+              <button class="btn small ghost" id="voiceUnmuteAllBtn" type="button">Unmute all</button>
+            </div>
+            <div class="sound-row">
+              <label for="voiceMasterVol">Master volume (your hearing)</label>
+              <input id="voiceMasterVol" type="range" min="0" max="100" value="100" aria-label="Master volume">
+            </div>
+            <div class="sound-row">
+              <label for="voiceTeamsVol">Teams volume (teams hearing each other)</label>
+              <input id="voiceTeamsVol" type="range" min="0" max="100" value="100" aria-label="Teams volume">
+            </div>
+          </div>
+          <div class="voice-team-list" id="voiceTeamList"></div>
+        </div>
         <div class="panel">
           <div class="sec-kicker">Lobby &amp; teams</div>
           <h3 class="sec-title" style="font-size:1.8rem">Every team, full control</h3>
@@ -683,10 +937,48 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem;pos
         <b id="lbTimerClock">60:00</b>
       </div>
       <div class="lb-list" id="lbList"></div>
+      <div id="raceBar" hidden><div class="race-title">🏁 Live race — question progress</div><div id="raceLanes"></div></div>
       <div class="lb-foot">Ranked by points. Status and each team's own hunt clock show where they are — a frozen clock is paused for that team only.</div>
     </aside>
   </div>
 
+<div id="notifStack" aria-live="polite"></div>
+<div id="hitFlash" aria-hidden="true"></div>
+<div id="pingFlash" aria-hidden="true"></div>
+<div id="privBanner" hidden><span id="privBannerText" style="flex:1">Private call</span><button class="btn small danger" id="privEndBtn" type="button">End private call</button></div>
+<div id="taskCard" hidden>
+  <button id="taskCardClose" type="button" aria-label="Close secret task">✕</button>
+  <div class="task-kicker">🕶 Secret task</div>
+  <h3 id="taskCardTitle">A Secret Agent has a task for you</h3>
+  <p id="taskCardText" style="margin:4px 0"></p>
+  <p id="taskCardReward" style="color:#cdbcf2;font-weight:800;margin:6px 0"></p>
+  <div class="task-timer" id="taskCardTimer">--:--</div>
+  <p id="taskCardFoot" style="color:var(--muted);margin:4px 0 0;font-size:.92rem">Complete it before the timer ends. The agent is watching…</p>
+</div>
+<button id="taskPill" type="button" hidden>🕶 Secret task · <span id="taskPillTimer">--:--</span></button>
+<button id="chatToggle" type="button" hidden>💬 Chat<span id="chatBadge" hidden>0</span></button>
+<div id="chatDrawer" hidden>
+  <div class="chat-head">💬 Hunt chat<span class="spacer"></span><button class="btn small ghost" id="chatCloseBtn" type="button">Close</button></div>
+  <div id="chatMsgs"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" maxlength="240" placeholder="Message everyone…" autocomplete="off">
+    <button class="btn small" id="chatSendBtn" type="submit">Send</button>
+  </form>
+</div>
+<div id="podiumOverlay" hidden><div class="podium-card">
+  <div class="sec-kicker">Manzilein · Morning Momentum</div>
+  <h2 style="font-size:clamp(2rem,7vw,3.2rem);margin:.1em 0 .3em">🏆 Results</h2>
+  <div id="podiumRows"></div>
+  <button class="btn" id="podiumCloseBtn" type="button" style="margin-top:18px">Close</button>
+</div></div>
+<div id="voiceBar" hidden>
+  <span class="v-dot" id="voiceDot" aria-hidden="true"></span>
+  <button class="btn small" id="voiceJoinBtn" type="button">Join voice</button>
+  <button class="btn small ghost hidden" id="voiceMuteBtn" type="button">Mute me</button>
+  <span id="voiceStatus">Voice chat is off<small>Tap Join voice to talk with the host and teams.</small></span>
+  <label class="v-vol">Volume <input id="voiceVol" type="range" min="0" max="100" value="100" aria-label="Voice volume"></label>
+</div>
+<div id="voiceAudios" aria-hidden="true"></div>
   <footer>Manzilein · Morning Momentum · Gulshan-e-Noor REC</footer>
 </div>
 
@@ -775,12 +1067,22 @@ var QUESTIONS=[
  {name:"Share and Lose",type:"Final Riddle",q:"If you have me, you want to share me. But if you share me, you lose me. What am I?",options:["A gift","Money","A secret","A story"],answer:2},
  {name:"Used by Others",type:"Final Riddle",q:"What belongs to you, but other people use it more than you do?",options:["Your shadow","Your name","Your voice","Your money"],answer:1},
  {name:"Flag of Italy",type:"Final Riddle",q:"The flag of Italy has 3 vertical stripes. What are the colours, from left to right?",options:["Green, White, Red","Red, White, Green","Green, White, Orange","Blue, White, Red"],answer:0},
- {name:"The Final Question",type:"Final Riddle",q:"The day before two days after the day before tomorrow is Saturday. What day is today?",options:["Thursday","Friday","Saturday","Sunday"],answer:1}
+ {name:"The Final Question",type:"Final Riddle",q:"The day before two days after the day before tomorrow is Saturday. What day is today?",options:["Thursday","Friday","Saturday","Sunday"],answer:1},
+ {name:"Mentor Riddle 1",type:"Mentor Level",q:"What breaks the moment you say its name?",options:["Glass","Silence","Promise","Ice"],answer:1},
+ {name:"Mentor Riddle 2",type:"Mentor Level",q:"The more there is of me, the less you see. What am I?",options:["Fog","Darkness","Smoke","Night"],answer:1},
+ {name:"Mentor Riddle 3",type:"Mentor Level",q:"What has one eye but cannot see?",options:["Potato","Storm","Needle","Camera"],answer:2},
+ {name:"Mentor Riddle 4",type:"Mentor Level",q:"What can you hold in your left hand but never in your right?",options:["A pen","Your phone","Your elbow","A coin"],answer:2},
+ {name:"The Toughest 1",type:"Final Level",q:"I am always ahead of you on the road, yet no matter how fast you run, you can never step on me. What am I?",options:["Your shadow","The future","The wind","Your reflection"],answer:1},
+ {name:"The Toughest 2",type:"Final Level",q:"I just have four fingers and a thumb, yet I have never touched anything on my own. What am I?",options:["A robot's hand","A statue","A glove","A drawing"],answer:2},
+ {name:"The Toughest 3",type:"Final Level",q:"I can be cracked, I can be made, I can be told, and I can be played. What am I?",options:["A promise","A game","A joke","A secret"],answer:2},
+ {name:"FINAL KEY",type:"Final Level",q:"A man looks at a photo and says: 'I have no brothers or sisters, but that man's father is my father's son.' Who is in the photo?",options:["His father's son","Grandfather's son","Himself","His son"],answer:3}
 ];
 var LEVELS=[
- {name:'Level 1',kicker:'Level 1 of 3 · Religious',btn:'Start Level 1 \u2192',text:'The first four questions are religious questions. Settle in, read each one out loud, and decide together. Questions 1\u20134 of 12.'},
- {name:'Level 2',kicker:'Level 2 of 3 · Hard Riddles',btn:'Start Level 2 \u2192',text:'Level 1 cleared \u2014 now four hard riddles. Think sideways, and talk it over as a team. Questions 5\u20138 of 12.'},
- {name:'Final Level',kicker:'Final Level \u00b7 3 of 3',btn:'Start the Final Level \u2192',text:'The last four questions \u2014 ending with the hardest one of all. Your team needs 60% of all 12 questions correct to pass. Questions 9\u201312 of 12.'}
+ {name:'Level 1',kicker:'Level 1 of 5 · Religious',btn:'Start Level 1 \u2192',text:'The first four questions are religious questions. Settle in, read each one out loud, and decide together. Questions 1\u20134 of 20.'},
+ {name:'Level 2',kicker:'Level 2 of 5 · Hard Riddles',btn:'Start Level 2 \u2192',text:'Level 1 cleared \u2014 now four hard riddles. Think sideways, and talk it over as a team. Questions 5\u20138 of 20.'},
+ {name:'Level 3',kicker:'Level 3 of 5 · Final Riddles',btn:'Start Level 3 \u2192',text:'Level 2 cleared \u2014 four more riddles, trickier than before. Read every word carefully. Questions 9\u201312 of 20.'},
+ {name:'Level 4 · Mentor Level',kicker:'Level 4 of 5 · Mentor Level',btn:'Mentors, step forward \u2192',text:'MENTORS, STEP FORWARD! This level is yours \u2014 mentors answer these four questions for their team. Team, cheer your mentor on! Questions 13\u201316 of 20.'},
+ {name:'Level 5 · The Toughest',kicker:'Level 5 of 5 · The Toughest Level',btn:'Start the Final Level \u2192',text:'The toughest level of all \u2014 the last four questions, ending with the FINAL KEY. Your team needs 60% of all 20 questions correct (at least 12) to pass. Questions 17\u201320 of 20.'}
 ];
 
 /* ================= STATE ================= */
@@ -988,6 +1290,8 @@ function receive(msg){
   if(seenOrder.length>300){delete seenMsgs[seenOrder.shift()]}
   if(msg.type==='host-state'&&LOBBY_CODES.indexOf(msg.lobbyCode)>=0)
     activeLobbyCodes[msg.lobbyCode]=Date.now();
+  if(msg.type&&msg.type.indexOf('voice-')===0){if(S.role&&msg.lobbyCode===S.lobbyCode)voiceReceive(msg);return}
+  if(S.role&&msg.lobbyCode===S.lobbyCode&&upReceive(msg))return;
   /* only messages for our own lobby count — other lobbies are invisible */
   if(S.role==='host'){
     if(msg.lobbyCode!==S.lobbyCode)return;
@@ -1003,7 +1307,7 @@ function receive(msg){
 
 /* ================= SCREEN NAV ================= */
 function showScreen(id){
-  ['screen-entry','screen-hostgate','screen-playerjoin','screen-lobby','screen-hunt','screen-quiz','screen-host']
+  ['screen-entry','screen-hostgate','screen-playerjoin','screen-agentgate','screen-lobby','screen-hunt','screen-quiz','screen-host','screen-agent']
   .forEach(function(x){var el=$(x);el.classList.toggle('active',x===id)});
   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
 }
@@ -1561,6 +1865,7 @@ function renderLobbyTeams(){
 function broadcastState(){
   if(S.role!=='host')return;
   send({type:'host-state',phase:S.phase,teams:S.teams,effects:S.effects.slice(0,8),
+        agents:UP.agents,chatMuted:UP.chatMuted,
         huntEndsAt:S.baseHuntEndsAt||S.huntEndsAt,timeUp:S.timeUp});
 }
 function hostEnsureTeam(name,fromId){
@@ -1960,7 +2265,7 @@ function startQuizForPlayer(){
   if(S.role!=='player'||S.quizStarted||S.dq||S.timeUp)return;
   unlockQuizAndCode();
   S.quizStarted=true;S.status='In the quiz';sendPlayerUpdate();
-  runCountdown('QUIZ STARTING','Round 3, '+S.myTeam+' — twelve questions, three levels.',3,function(){
+  runCountdown('QUIZ STARTING','Round 3, '+S.myTeam+' — twenty questions, five levels.',3,function(){
     if(S.timeUp){lockQuizAndCode();showTimeUpOverlay();return}
     quiz={idx:0,attempts:0,results:[],locked:false,codeAttempts:0,passed:false,points:0};
     showScreen('screen-quiz');
@@ -1999,8 +2304,8 @@ function renderQuestion(){
   var item=QUESTIONS[quiz.idx];
   var lvl=LEVELS[Math.floor(quiz.idx/4)];
   quiz.attempts=0;quiz.locked=false;
-  S.status='Quiz · Q'+(quiz.idx+1)+' of 12';sendPlayerUpdate();
-  $('qChip').textContent=lvl.name+' · Question '+(quiz.idx+1)+' of 12';
+  S.status='Quiz · Q'+(quiz.idx+1)+' of '+QUESTIONS.length;sendPlayerUpdate();
+  $('qChip').textContent=lvl.name+' · Question '+(quiz.idx+1)+' of '+QUESTIONS.length+(quiz.idx===QUESTIONS.length-1?' · FINAL KEY':'');
   $('scoreChip').textContent=solvedCount()+' correct · '+quiz.points+' pts';
   renderSegs();
   $('qName').textContent=item.name+' · '+item.type;
@@ -2090,13 +2395,13 @@ function showResult(){
   var solved=solvedCount();
   var pct=Math.round(solved/QUESTIONS.length*100);
   quiz.passed=solved>=Math.ceil(QUESTIONS.length*0.6);
-  $('resSolved').textContent=solved+' / 12';
+  $('resSolved').textContent=solved+' / '+QUESTIONS.length;
   $('resPct').textContent=pct+'%';
   $('resPoints').textContent=quiz.points;
   if(quiz.passed){
     $('resultTitle').textContent='PASSED';
     $('resultTitle').style.color='#bde8ab';
-    $('resultText').textContent=S.myTeam+' answered '+solved+' of 12 questions correctly — that\u2019s '+pct+
+    $('resultText').textContent=S.myTeam+' answered '+solved+' of '+QUESTIONS.length+' questions correctly — that\u2019s '+pct+
       '%, above the 60% pass mark. The treasure\u2019s location is now revealed for your team.';
     $('treasurePlace').textContent=TREASURE_LOCATION;
     $('passBlock').classList.remove('hidden');
@@ -2108,8 +2413,8 @@ function showResult(){
   }else{
     $('resultTitle').textContent='FAIL';
     $('resultTitle').style.color='#ffb59a';
-    $('resultText').textContent=S.myTeam+' answered '+solved+' of 12 questions correctly — that\u2019s '+pct+
-      '%, and the pass mark is 60% (at least 8 correct). The treasure\u2019s location stays hidden this time.';
+    $('resultText').textContent=S.myTeam+' answered '+solved+' of '+QUESTIONS.length+' questions correctly — that\u2019s '+pct+
+      '%, and the pass mark is 60% (at least 12 correct). The treasure\u2019s location stays hidden this time.';
     $('passBlock').classList.add('hidden');
     $('failBlock').classList.remove('hidden');
     S.status='Quiz failed';
@@ -2167,6 +2472,1398 @@ function renderAll(){
       ' <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
   }
 }
+/* ================= VOICE CHAT (TEST BUILD) =================
+   WebRTC audio-only mesh: host + every joined team hear each other.
+   Signaling rides the existing MQTT topic with voice-* message types,
+   so it cannot clash with game messages. Free public STUN only, no TURN.
+   Initiator rule (deterministic, avoids duplicate/glare connections):
+   the HOST always initiates offers to teams; between two teams the one
+   with the lexicographically smaller clientId initiates. The other side
+   only answers. Peers announce themselves with voice-hello every 4s
+   while in voice; stale peers (>15s silent) are cleaned up. */
+/* ================= VOICE v2: host broadcast + private channels =================
+   HOST-ONLY broadcast: the host's voice goes to every team and agent;
+   teams/agents only listen to it. Teams never send group audio.
+   PRIVATE channels: host<->team and agent<->team, one team at a time;
+   the team's mic is live ONLY on that private channel.
+   Signaling rides the existing MQTT topic with voice-* types.
+   Initiator rule (deterministic, no glare): the host initiates every
+   broadcast connection; the caller (host/agent) initiates private ones.
+   Teams only ever answer. Presence via voice-hello every 4s. */
+var V={joined:false,joining:false,stream:null,track:null,selfMuted:false,
+  broadcastMuted:false,forceMuted:false,peers:{},masterVol:1,teamsVol:1,ownVol:1,
+  lobbyAtJoin:'',localAnalyser:null,localSpeaking:false,localHangover:0,panelSig:''};
+function voiceName(){return S.role==='host'?'Host':S.role==='agent'?UP.agentName:S.myTeam}
+function voiceSend(type,extra){
+  var msg={type:type,name:voiceName()};
+  for(var k in extra)msg[k]=extra[k];
+  send(msg);
+}
+function voiceReceive(msg){
+  if(msg.type==='voice-hello')voiceOnHello(msg);
+  else if(msg.type==='voice-signal')voiceOnSignal(msg);
+  else if(msg.type==='voice-control')voiceOnControl(msg);
+  else if(msg.type==='voice-priv')voiceOnPriv(msg);
+  else if(msg.type==='voice-bye')voiceCloseAllFor(msg.from);
+}
+function voiceKey(peerId,channel){return peerId+'|'+channel}
+function voicePeerMeta(peerId,name,role,channel){
+  var key=voiceKey(peerId,channel);
+  var p=V.peers[key];
+  if(!p){p=V.peers[key]={key:key,id:peerId,name:name||'Team',role:role||'player',channel:channel,
+    pc:null,audio:null,analyser:null,speaking:false,hangover:0,lastSeen:Date.now(),pendingIce:[]}}
+  if(name)p.name=name;
+  if(role)p.role=role;
+  p.lastSeen=Date.now();
+  return p;
+}
+function voiceOnHello(msg){
+  if(msg.from===clientId)return;
+  if(S.role==='host'&&(msg.role==='player'||msg.role==='agent')){
+    var p=voicePeerMeta(msg.from,msg.name,msg.role,'cast');
+    /* late joiners inherit listening volume */
+    voiceSend('voice-control',{to:msg.from,action:'sync',teamsVol:V.teamsVol});
+    if(V.joined&&!p.pc)voiceCreatePeer(p,true);
+    voiceRenderPanel();
+  }else if((S.role==='player'||S.role==='agent')&&msg.role==='host'){
+    voicePeerMeta(msg.from,'Host','host','cast');
+  }
+}
+function voiceCreatePeer(p,initiator){
+  if(p.pc||!V.joined)return;
+  var pc;
+  try{
+    pc=new RTCPeerConnection({iceServers:[
+      {urls:'stun:stun.l.google.com:19302'},
+      {urls:'stun:stun1.l.google.com:19302'}]});
+  }catch(e){return}
+  p.pc=pc;
+  /* who sends audio on this connection?
+     cast: only the host. priv: caller (host/agent) and the team. */
+  var iSend=(p.channel==='cast'&&S.role==='host')||p.channel==='priv';
+  if(iSend&&V.stream){
+    V.stream.getTracks().forEach(function(tr){pc.addTrack(tr,V.stream)});
+  }else{
+    try{pc.addTransceiver('audio',{direction:'recvonly'})}catch(e){}
+  }
+  pc.onicecandidate=function(ev){
+    if(ev.candidate)voiceSend('voice-signal',{to:p.id,channel:p.channel,kind:'ice',
+      data:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate});
+  };
+  pc.ontrack=function(ev){
+    var stream=ev.streams&&ev.streams[0];
+    if(!stream)return;
+    if(!p.audio){
+      p.audio=document.createElement('audio');
+      p.audio.autoplay=true;p.audio.playsInline=true;
+      $('voiceAudios').appendChild(p.audio);
+    }
+    p.audio.srcObject=stream;
+    voiceApplyVolumes();
+    var pr=p.audio.play();if(pr&&pr.catch)pr.catch(function(){});
+    voiceAttachAnalyser(p,stream);
+  };
+  pc.onconnectionstatechange=function(){
+    if(pc.connectionState==='failed'||pc.connectionState==='closed')voiceClosePeer(p.key,true);
+  };
+  voiceApplyMic();
+  if(initiator){
+    pc.createOffer().then(function(offer){return pc.setLocalDescription(offer)})
+    .then(function(){
+      voiceSend('voice-signal',{to:p.id,channel:p.channel,kind:'offer',
+        data:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});
+    }).catch(function(){});
+  }
+}
+function voiceOnSignal(msg){
+  if(!V.joined||msg.to!==clientId)return;
+  var channel=msg.channel||'cast';
+  var p=voicePeerMeta(msg.from,msg.name,msg.role,channel);
+  if(msg.kind==='offer'){
+    if(p.pc&&p.pc.signalingState!=='stable')return;
+    if(!p.pc)voiceCreatePeer(p,false);
+    if(!p.pc)return;
+    p.pc.setRemoteDescription(new RTCSessionDescription(msg.data)).then(function(){
+      voiceFlushIce(p);
+      return p.pc.createAnswer();
+    }).then(function(answer){return p.pc.setLocalDescription(answer)})
+    .then(function(){
+      voiceSend('voice-signal',{to:p.id,channel:channel,kind:'answer',
+        data:{type:p.pc.localDescription.type,sdp:p.pc.localDescription.sdp}});
+    }).catch(function(){});
+  }else if(msg.kind==='answer'){
+    if(p.pc&&p.pc.signalingState==='have-local-offer'){
+      p.pc.setRemoteDescription(new RTCSessionDescription(msg.data))
+        .then(function(){voiceFlushIce(p)}).catch(function(){});
+    }
+  }else if(msg.kind==='ice'){
+    if(p.pc&&p.pc.remoteDescription){
+      p.pc.addIceCandidate(new RTCIceCandidate(msg.data)).catch(function(){});
+    }else p.pendingIce.push(msg.data);
+  }
+}
+function voiceFlushIce(p){
+  var queued=p.pendingIce.splice(0);
+  queued.forEach(function(c){
+    if(p.pc)p.pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){});
+  });
+}
+function voiceClosePeer(key,keepMeta){
+  var p=V.peers[key];if(!p)return;
+  if(p.pc){try{p.pc.close()}catch(e){}p.pc=null}
+  if(p.audio){p.audio.srcObject=null;p.audio.remove();p.audio=null}
+  p.analyser=null;p.speaking=false;p.pendingIce=[];
+  if(!keepMeta)delete V.peers[key];
+  voiceRenderPanel();
+}
+function voiceCloseAllFor(peerId){
+  Object.keys(V.peers).forEach(function(key){
+    if(V.peers[key].id===peerId)voiceClosePeer(key);
+  });
+  if(UP.privWith&&UP.privWith.id===peerId)upEndPriv(false);
+}
+var voiceCtx=null;
+function voiceAudioCtx(){
+  try{
+    if(!voiceCtx)voiceCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(voiceCtx.state==='suspended')voiceCtx.resume();
+    return voiceCtx;
+  }catch(e){return null}
+}
+function voiceAttachAnalyser(p,stream){
+  try{
+    var ctx=voiceAudioCtx();if(!ctx)return;
+    var src=ctx.createMediaStreamSource(stream);
+    var an=ctx.createAnalyser();an.fftSize=512;
+    src.connect(an);p.analyser=an;
+  }catch(e){}
+}
+var voiceLevelBuf=new Uint8Array(512);
+function voiceLevel(analyser){
+  if(!analyser)return 0;
+  analyser.getByteTimeDomainData(voiceLevelBuf);
+  var sum=0;
+  for(var i=0;i<voiceLevelBuf.length;i++){var v=(voiceLevelBuf[i]-128)/128;sum+=v*v}
+  return Math.sqrt(sum/voiceLevelBuf.length);
+}
+function voiceApplyVolumes(){
+  Object.keys(V.peers).forEach(function(key){
+    var p=V.peers[key];if(!p.audio)return;
+    var vol;
+    if(S.role==='host')vol=V.masterVol;
+    else if(p.channel==='cast')vol=V.ownVol*V.teamsVol; /* host-set listening volume */
+    else vol=V.ownVol;
+    p.audio.volume=Math.max(0,Math.min(1,vol));
+  });
+}
+/* per-connection mic gating via replaceTrack (no renegotiation) */
+function voiceSenderOn(p){
+  if(!V.track)return false;
+  if(S.role==='host'){
+    if(V.selfMuted)return false;
+    return p.channel==='priv'||!V.broadcastMuted;
+  }
+  if(S.role==='agent')return p.channel==='priv'&&!V.selfMuted&&!V.forceMuted;
+  /* player: mic live only on the active private channel */
+  return p.channel==='priv'&&!!UP.privWith&&UP.privWith.id===p.id&&!V.selfMuted;
+}
+function voiceApplyMic(){
+  Object.keys(V.peers).forEach(function(key){
+    var p=V.peers[key];
+    if(!p.pc)return;
+    var senders=p.pc.getSenders();
+    for(var i=0;i<senders.length;i++){
+      if(senders[i].track||V.track){
+        var want=voiceSenderOn(p)?V.track:null;
+        if(senders[i].track!==want){
+          try{senders[i].replaceTrack(want)}catch(e){}
+        }
+      }
+    }
+  });
+  var dot=$('voiceDot'),status=$('voiceStatus'),muteBtn=$('voiceMuteBtn');
+  var canSpeak=S.role==='host'||S.role==='agent'||!!UP.privWith;
+  var micLive=V.joined&&canSpeak&&!V.selfMuted&&!V.forceMuted&&
+    !(S.role==='host'&&V.broadcastMuted&&!UP.privWith);
+  dot.className='v-dot'+(!V.joined?'':micLive?' live':' muted');
+  muteBtn.classList.toggle('hidden',!V.joined||!canSpeak);
+  muteBtn.textContent=V.selfMuted?'Unmute me':'Mute me';
+  muteBtn.disabled=!!V.forceMuted;
+  if(!V.joined){
+    status.innerHTML=S.role==='host'
+      ?'Voice is off<small>Tap Join voice to speak to every team.</small>'
+      :S.role==='agent'
+      ?'Voice is off<small>Tap Join voice to hear the host and talk privately to teams.</small>'
+      :'Voice is off<small>Tap Join voice to listen to the host.</small>';
+  }else if(V.forceMuted){
+    status.innerHTML='Muted by host<small>The host muted your mic. You can still listen.</small>';
+  }else if(UP.privWith){
+    status.innerHTML='Private call<small>You are talking privately with '+esc(UP.privWith.name)+'.</small>';
+  }else if(S.role==='host'){
+    status.innerHTML=(V.broadcastMuted?'Broadcast muted':'Broadcasting live')+
+      '<small>'+(V.broadcastMuted?'Teams cannot hear you right now.':'Every team and agent can hear you.')+'</small>';
+  }else if(S.role==='agent'){
+    status.innerHTML='Listening to host<small>Use “Talk privately” on a team to speak to them in secret.</small>';
+  }else{
+    status.innerHTML='Listening to host<small>Teams stay silent — the host does the talking.</small>';
+  }
+  voiceRenderPanel();
+}
+function voiceJoin(){
+  if(V.joined||V.joining)return;
+  if(!window.RTCPeerConnection){
+    toast('Voice is not supported in this browser — the game still works normally.');
+    return;
+  }
+  V.joining=true;
+  $('voiceJoinBtn').disabled=true;$('voiceJoinBtn').textContent='Joining voice…';
+  function finish(stream){
+    V.stream=stream;V.track=stream?(stream.getAudioTracks()[0]||null):null;
+    V.joined=true;V.joining=false;V.selfMuted=false;V.lobbyAtJoin=S.lobbyCode;
+    $('voiceJoinBtn').disabled=false;$('voiceJoinBtn').textContent='Leave voice';
+    if(stream){
+      try{
+        var ctx=voiceAudioCtx();
+        if(ctx){var src=ctx.createMediaStreamSource(stream);
+          V.localAnalyser=ctx.createAnalyser();V.localAnalyser.fftSize=512;src.connect(V.localAnalyser)}
+      }catch(e){}
+    }
+    voiceApplyMic();voiceApplyVolumes();
+    voiceSend('voice-hello',{});
+    if(S.role==='host'){
+      Object.keys(V.peers).forEach(function(key){
+        var p=V.peers[key];
+        if(p.channel==='cast'&&!p.pc)voiceCreatePeer(p,true);
+      });
+    }
+    toast(S.role==='host'?'Voice on — every team can hear you.'
+      :S.role==='agent'?'Voice on — you can hear the host.'
+      :'Voice on — you can hear the host.');
+  }
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:{
+        echoCancellation:true,noiseSuppression:true,autoGainControl:true
+      },video:false}).then(finish).catch(function(){
+      /* listen-only fallback: no mic, still hear the host */
+      finish(null);
+      toast('Microphone blocked — listening only. The game continues normally.');
+    });
+  }else finish(null);
+}
+function voiceLeave(silent){
+  if(!V.joined&&!V.stream)return;
+  voiceSend('voice-bye',{});
+  Object.keys(V.peers).forEach(function(key){voiceClosePeer(key)});
+  if(V.stream)V.stream.getTracks().forEach(function(tr){tr.stop()});
+  V.stream=null;V.track=null;V.joined=false;V.selfMuted=false;V.forceMuted=false;V.localAnalyser=null;
+  if(UP.privWith)upEndPriv(false);
+  $('voiceJoinBtn').textContent='Join voice';
+  voiceApplyMic();
+  if(!silent)toast('Voice off.');
+}
+$('voiceJoinBtn').addEventListener('click',function(){
+  ensureAudio();
+  if(V.joined)voiceLeave(false);else voiceJoin();
+});
+$('voiceMuteBtn').addEventListener('click',function(){
+  if(V.forceMuted)return;
+  V.selfMuted=!V.selfMuted;voiceApplyMic();
+});
+$('voiceVol').addEventListener('input',function(){
+  var v=Number(this.value)/100;
+  if(S.role==='host'){V.masterVol=v;$('voiceMasterVol').value=this.value}
+  else V.ownVol=v;
+  voiceApplyVolumes();
+});
+window.addEventListener('beforeunload',function(){if(V.joined)voiceSend('voice-bye',{})});
+
+/* ---- private talk ---- */
+function voiceOnPriv(msg){
+  if(msg.to!==clientId)return;
+  if(msg.action==='start'){
+    if(UP.privWith&&UP.privWith.id!==msg.from){
+      voiceSend('voice-priv',{to:msg.from,action:'busy'});
+      return;
+    }
+    UP.privWith={id:msg.from,name:msg.fromName||'Host',role:msg.fromRole||'host'};
+    upShowPrivBanner();
+    voiceApplyMic();
+    tone(880,.16,'sine',.06);tone(1175,.2,'sine',.05,.14);
+    if(!V.joined)toast('Private call incoming — tap Join voice to hear and reply.');
+  }else if(msg.action==='end'){
+    if(UP.privWith&&UP.privWith.id===msg.from)upEndPriv(false);
+  }else if(msg.action==='busy'){
+    toast('That team is already in a private call.');
+    if(UP.privWith&&UP.privWith.id===msg.from)upEndPriv(false);
+  }
+}
+function upStartPriv(team){
+  if(!team||!team.clientId){toast('That team is not connected right now.');return}
+  if(UP.privWith&&UP.privWith.id===team.clientId){upEndPriv(true);return}
+  if(UP.privWith)upEndPriv(true);
+  if(!V.joined){toast('Tap Join voice first, then talk privately.');return}
+  UP.privWith={id:team.clientId,name:team.name,role:'player'};
+  voiceSend('voice-priv',{to:team.clientId,action:'start',
+    fromName:S.role==='host'?'Host':'Secret Agent',fromRole:S.role});
+  var p=voicePeerMeta(team.clientId,team.name,'player','priv');
+  if(!p.pc)voiceCreatePeer(p,true);
+  upShowPrivBanner();voiceApplyMic();upScheduleRender();
+}
+function upEndPriv(notify){
+  if(!UP.privWith)return;
+  var other=UP.privWith;
+  UP.privWith=null;
+  if(notify)voiceSend('voice-priv',{to:other.id,action:'end'});
+  voiceClosePeer(voiceKey(other.id,'priv'));
+  $('privBanner').hidden=true;
+  voiceApplyMic();upScheduleRender();
+}
+function upShowPrivBanner(){
+  if(!UP.privWith)return;
+  var who=S.role==='player'
+    ?(UP.privWith.role==='agent'?'🕶 A Secret Agent is speaking to you privately':'🎧 The host is speaking to you privately')
+    :'🎧 Private call with '+UP.privWith.name+' — only they can hear you';
+  $('privBannerText').textContent=who+(V.joined?'':' — tap Join voice to hear and reply');
+  $('privBanner').hidden=false;
+}
+$('privEndBtn').addEventListener('click',function(){upEndPriv(true)});
+
+/* ---- host sound controls ---- */
+function voiceBroadcastControl(extra){voiceSend('voice-control',extra)}
+$('voiceMuteAllBtn').addEventListener('click',function(){
+  V.broadcastMuted=true;voiceApplyMic();
+  addLog('Host <strong>muted the broadcast</strong> — teams cannot hear the host.');
+  toast('Broadcast muted — teams cannot hear you.');
+});
+$('voiceUnmuteAllBtn').addEventListener('click',function(){
+  V.broadcastMuted=false;voiceApplyMic();
+  addLog('Host <strong>unmuted the broadcast</strong>.');
+  toast('Broadcast live — every team can hear you.');
+});
+$('voiceMasterVol').addEventListener('input',function(){
+  V.masterVol=Number(this.value)/100;
+  $('voiceVol').value=this.value;
+  voiceApplyVolumes();
+});
+var voiceTeamsVolTimer=null;
+$('voiceTeamsVol').addEventListener('input',function(){
+  V.teamsVol=Number(this.value)/100;
+  clearTimeout(voiceTeamsVolTimer);
+  voiceTeamsVolTimer=setTimeout(function(){
+    voiceBroadcastControl({action:'teams-volume',value:V.teamsVol});
+  },150);
+});
+function voiceOnControl(msg){
+  if(msg.to&&msg.to!==clientId)return;
+  if(msg.action==='teams-volume'||msg.action==='sync'){
+    if(S.role!=='host'){
+      V.teamsVol=Math.max(0,Math.min(1,Number(msg.teamsVol!=null?msg.teamsVol:msg.value)||0));
+      voiceApplyVolumes();
+    }
+  }else if(msg.action==='agent-mute'&&S.role==='agent'){
+    V.forceMuted=!!msg.muted;voiceApplyMic();
+    toast(V.forceMuted?'The host muted your mic.':'The host unmuted your mic.');
+  }
+}
+function voicePeerForTeam(t){
+  if(t.clientId&&V.peers[voiceKey(t.clientId,'cast')])return V.peers[voiceKey(t.clientId,'cast')];
+  var found=null;
+  Object.keys(V.peers).forEach(function(key){
+    var p=V.peers[key];
+    if(p.channel==='cast'&&teamKey(p.name)===teamKey(t.name))found=p;
+  });
+  return found;
+}
+function voiceRenderPanel(){
+  var box=$('voiceTeamList');if(!box||S.role!=='host')return;
+  var teams=sortedTeams();
+  var sig=teams.map(function(t){
+    var p=voicePeerForTeam(t);
+    return t.name+':'+(p&&p.pc?'in':'out')+':'+(UP.privWith&&UP.privWith.name===t.name?'priv':'');
+  }).join('|')+':'+V.broadcastMuted;
+  if(sig===V.panelSig)return;
+  V.panelSig=sig;
+  $('voiceMuteAllBtn').textContent='Mute broadcast to all';
+  $('voiceUnmuteAllBtn').textContent='Unmute broadcast';
+  if(!teams.length){
+    box.innerHTML='<div class="lb-empty" style="border:1.5px dashed var(--line);border-radius:16px">Teams appear here once they join the lobby. They listen only — you do the talking.</div>';
+    return;
+  }
+  box.innerHTML='';
+  teams.forEach(function(t){
+    var p=voicePeerForTeam(t);
+    var listening=!!(p&&p.pc);
+    var inPriv=!!(UP.privWith&&UP.privWith.name===t.name);
+    var row=document.createElement('div');
+    row.className='voice-team';
+    row.innerHTML='<span class="v-speak" data-voice-speak="'+esc(teamKey(t.name))+'"></span>'+
+      '<span class="name">'+esc(t.name)+'</span>'+
+      '<span class="v-state '+(listening?'on':'')+'">'+
+      (inPriv?'In private call with you':listening?'Listening':'Not in voice yet')+'</span>';
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='btn small '+(inPriv?'danger':'ghost');
+    btn.textContent=inPriv?'End private call':'Talk privately';
+    btn.addEventListener('click',function(){upStartPriv(t)});
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
+}
+/* presence + cleanup — polled so no game code changes */
+setInterval(function(){
+  var inGame=S.role==='host'||S.role==='player'||S.role==='agent';
+  $('voiceBar').hidden=!inGame;
+  $('chatToggle').hidden=!inGame;
+  if(!inGame&&V.joined)voiceLeave(true);
+  if(V.joined){
+    if(S.lobbyCode!==V.lobbyAtJoin)voiceLeave(true);
+    else if(S.role==='player'&&S.dq)voiceLeave(true);
+    else voiceSend('voice-hello',{});
+  }
+  var now=Date.now();
+  Object.keys(V.peers).forEach(function(key){
+    var p=V.peers[key];
+    if(now-p.lastSeen>20000&&p.channel==='cast')voiceClosePeer(key);
+    if(S.role==='host'&&p.role==='player'){
+      var t=S.teams[teamKey(p.name)];
+      if(!t||t.dq)voiceCloseAllFor(p.id);
+    }
+  });
+  voiceRenderPanel();
+},4000);
+/* speaking indicators via rAF, throttled to ~12fps checks, class toggles only */
+var voiceSpeakLast=0;
+function voiceSpeakFrame(ts){
+  requestAnimationFrame(voiceSpeakFrame);
+  if(!V.joined||ts-voiceSpeakLast<80)return;
+  voiceSpeakLast=ts;
+  var micLive=!V.selfMuted&&!V.forceMuted&&
+    (S.role==='host'||S.role==='agent'||!!UP.privWith);
+  var lvl=micLive?voiceLevel(V.localAnalyser):0;
+  if(lvl>0.02)V.localHangover=Date.now()+350;
+  var speaking=Date.now()<V.localHangover;
+  if(speaking!==V.localSpeaking){
+    V.localSpeaking=speaking;
+    $('voiceDot').classList.toggle('speaking',speaking);
+  }
+  Object.keys(V.peers).forEach(function(key){
+    var p=V.peers[key];
+    if(p.channel!=='priv')return;
+    if(voiceLevel(p.analyser)>0.02)p.hangover=Date.now()+350;
+    var sp=Date.now()<p.hangover;
+    if(sp!==p.speaking){
+      p.speaking=sp;
+      var el=document.querySelector('[data-voice-speak="'+teamKey(p.name)+'"]');
+      if(el)el.classList.toggle('speaking',sp);
+    }
+  });
+}
+requestAnimationFrame(voiceSpeakFrame);
+
+/* ================= UPGRADE v2 =================
+   Host POV + notifications, power drama + target reveal, live race bar,
+   big announcements + countdown, chat, grant points, attention ping,
+   results podium, Secret Agents with secret tasks.
+   60fps: transform/opacity animations only; rAF for countdowns/timers;
+   MQTT-driven renders batched through upScheduleRender (one DOM pass
+   per frame max); confetti is the existing capped canvas system. */
+var AGENT_CODE_HASH='8be76a5d:e0e90102';
+var UP={agents:{},chat:[],chatMuted:{},chatOpen:false,unread:0,tasks:{},myTask:null,
+  privWith:null,agentName:'',agentAcked:false,agentPending:null,taskTeam:null,
+  povSent:'',punishEndsAt:0,prevState:{},renderQueued:false,taskTimerRaf:0,countRaf:0};
+var upRenderers=[];
+function upScheduleRender(){
+  if(UP.renderQueued)return;
+  UP.renderQueued=true;
+  requestAnimationFrame(function(){
+    UP.renderQueued=false;
+    upRenderers.forEach(function(fn){try{fn()}catch(e){}});
+  });
+}
+/* ---------- overlays (pointer-events none, transform/opacity only) ---------- */
+var dramaTimer=null;
+function showDrama(title,sub,color,ms){
+  var old=$('dramaOverlay');if(old)old.remove();
+  var el=document.createElement('div');el.id='dramaOverlay';
+  el.innerHTML='<div class="drama-card" style="border-color:'+(color||'var(--gold)')+'"><h2>'+esc(title)+'</h2>'+
+    (sub?'<p>'+esc(sub)+'</p>':'')+'</div>';
+  document.body.appendChild(el);
+  clearTimeout(dramaTimer);
+  dramaTimer=setTimeout(function(){
+    el.firstChild.classList.add('drama-out');
+    setTimeout(function(){el.remove()},480);
+  },ms||2000);
+}
+var announceTimer=null;
+function showAnnounceBig(text){
+  var old=$('announceOverlay');if(old)old.remove();
+  var el=document.createElement('div');el.id='announceOverlay';
+  el.innerHTML='<div class="drama-card"><h2>'+esc(text)+'</h2></div>';
+  document.body.appendChild(el);
+  tone(880,.16,'sine',.06);tone(1175,.2,'sine',.05,.14);
+  clearTimeout(announceTimer);
+  announceTimer=setTimeout(function(){
+    el.firstChild.classList.add('drama-out');
+    setTimeout(function(){el.remove()},480);
+  },3000);
+}
+function showHitReveal(powerName,fromTeam){
+  var f=$('hitFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  document.body.classList.remove('hit-shake');void document.body.offsetWidth;
+  document.body.classList.add('hit-shake');
+  setTimeout(function(){document.body.classList.remove('hit-shake')},600);
+  showDrama('💥 You\'ve been hit by '+powerName+'!',
+    fromTeam?fromTeam+' targeted your team':'', '#ff5a3c',2200);
+  tone(220,.3,'sawtooth',.05);
+  if(navigator.vibrate)navigator.vibrate([120,60,180]);
+}
+function showPing(){
+  var f=$('pingFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  tone(1047,.18,'sine',.07);tone(1568,.24,'sine',.06,.16);
+}
+function hostNotify(title,sub,kind){
+  if(S.role!=='host')return;
+  var stack=$('notifStack');
+  var el=document.createElement('div');
+  el.className='notif '+(kind||'');
+  el.innerHTML=esc(title)+(sub?'<small>'+esc(sub)+'</small>':'');
+  stack.appendChild(el);
+  while(stack.children.length>5)stack.firstChild.remove();
+  tone(kind==='bad'?330:784,.16,'sine',.055);
+  if(kind!=='bad')tone(1175,.2,'sine',.045,.12);
+  setTimeout(function(){
+    el.classList.add('out');
+    setTimeout(function(){el.remove()},450);
+  },6500);
+}
+/* ---------- countdown 10→0 (rAF, posts into chat) ---------- */
+function runChatCountdown(){
+  var old=$('countOverlay');if(old)old.remove();
+  var el=document.createElement('div');el.id='countOverlay';
+  el.innerHTML='<div class="count-big" id="countBig">10</div>';
+  document.body.appendChild(el);
+  var start=performance.now(),lastShown=-1;
+  cancelAnimationFrame(UP.countRaf);
+  function step(ts){
+    var remain=10000-(ts-start);
+    var shown=Math.max(0,Math.ceil(remain/1000));
+    if(shown!==lastShown){
+      lastShown=shown;
+      var num=$('countBig');
+      if(num){num.textContent=shown===0?'GO!':shown;
+        num.style.animation='none';void num.offsetWidth;num.style.animation='';}
+      upChatSystem(shown===0?'🚀 GO!':String(shown));
+      tone(shown<=3?880:587,.15,'sine',.06);
+      if(shown===0)confettiBurst(80);
+    }
+    if(remain>0)UP.countRaf=requestAnimationFrame(step);
+    else setTimeout(function(){el.remove()},1100);
+  }
+  UP.countRaf=requestAnimationFrame(step);
+}
+/* ---------- chat ---------- */
+function upChatSystem(text){
+  UP.chat.push({id:'sys'+Math.random().toString(36).slice(2,9),system:true,text:text});
+  if(UP.chat.length>120)UP.chat.splice(0,UP.chat.length-120);
+  upRenderChat();
+}
+function upChatName(){
+  return S.role==='host'?'👑 HOST':S.role==='agent'?'🕶 Secret Agent':S.myTeam;
+}
+function upSendChat(text){
+  text=String(text||'').trim().slice(0,240);
+  if(!text)return;
+  if(S.role==='player'&&UP.chatMuted[teamKey(S.myTeam)]){
+    toast('The host muted your team in chat.');return;
+  }
+  var m={type:'chat',chatId:'ch'+Math.random().toString(36).slice(2,10),
+    fromName:upChatName(),fromRole:S.role,team:S.role==='player'?S.myTeam:'',text:text};
+  send(m);
+  upChatAdd(m);
+}
+function upChatAdd(m){
+  if(UP.chat.some(function(c){return c.id===m.chatId}))return;
+  UP.chat.push({id:m.chatId,fromName:m.fromName,fromRole:m.fromRole,team:m.team,text:m.text});
+  if(UP.chat.length>120)UP.chat.splice(0,UP.chat.length-120);
+  if(!UP.chatOpen&&m.from!==clientId){
+    UP.unread++;
+    var b=$('chatBadge');b.hidden=false;b.textContent=UP.unread;
+  }
+  upRenderChat();
+}
+function upRenderChat(){
+  var box=$('chatMsgs');if(!box)return;
+  var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+  box.innerHTML=UP.chat.map(function(c){
+    if(c.system)return '<div class="chat-msg system">'+esc(c.text)+'</div>';
+    var mine=(S.role==='host'&&c.fromRole==='host')||
+      (S.role==='agent'&&c.fromRole==='agent')||
+      (S.role==='player'&&teamKey(c.team)===teamKey(S.myTeam));
+    return '<div class="chat-msg'+(mine?' mine':'')+(c.fromRole==='host'?' host':c.fromRole==='agent'?' agent':'')+'">'+
+      '<div class="c-name">'+esc(c.fromName)+
+      (S.role==='host'?'<button class="chat-del" type="button" data-chat-del="'+esc(c.id)+'" aria-label="Delete message">✕</button>':'')+
+      '</div><div class="c-text">'+esc(c.text)+'</div></div>';
+  }).join('')||'<div class="chat-msg system">No messages yet — say salaam!</div>';
+  Array.prototype.forEach.call(box.querySelectorAll('[data-chat-del]'),function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-chat-del');
+      UP.chat=UP.chat.filter(function(c){return c.id!==id});
+      send({type:'chat-delete',chatId:id});
+      upRenderChat();
+    });
+  });
+  if(nearBottom||UP.chatOpen)box.scrollTop=box.scrollHeight;
+  var muted=S.role==='player'&&UP.chatMuted[teamKey(S.myTeam)];
+  $('chatInput').disabled=!!muted;
+  $('chatSendBtn').disabled=!!muted;
+  $('chatInput').placeholder=muted?'Muted by host':'Message everyone…';
+}
+$('chatToggle').addEventListener('click',function(){
+  UP.chatOpen=true;UP.unread=0;$('chatBadge').hidden=true;
+  $('chatDrawer').hidden=false;$('chatToggle').hidden=true;
+  upRenderChat();
+  setTimeout(function(){$('chatInput').focus()},60);
+});
+$('chatCloseBtn').addEventListener('click',function(){
+  UP.chatOpen=false;$('chatDrawer').hidden=true;
+  $('chatToggle').hidden=!(S.role==='host'||S.role==='player'||S.role==='agent');
+});
+$('chatForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  upSendChat($('chatInput').value);
+  $('chatInput').value='';
+});
+/* ---------- player POV reporting ---------- */
+function upMyPov(){
+  var pov={q:0,done:0,solved:0,level:0,attempts:0,state:S.phase,points:S.quizPoints||0,punishEndsAt:0};
+  if(S.dq){pov.state='dq';return pov}
+  if(quiz&&S.quizStarted){
+    pov.q=Math.min(QUESTIONS.length,quiz.idx+1);
+    pov.done=quiz.results.filter(Boolean).length;
+    pov.solved=solvedCount();
+    pov.level=Math.min(LEVELS.length,Math.floor(quiz.idx/4)+1);
+    pov.attempts=quiz.attempts;
+    pov.points=quiz.points;
+    if(S.status==='One-leg punishment'){pov.state='punish';pov.punishEndsAt=UP.punishEndsAt}
+    else if(S.status==='TREASURE UNLOCKED')pov.state='treasure';
+    else if(S.status==='Passed · heading to treasure')pov.state='passed';
+    else if(S.status==='Quiz failed')pov.state='failed';
+    else if(S.status==='Code failed · return to Pavilion')pov.state='codefail';
+    else if(!$('levelArea').classList.contains('hidden'))pov.state='level';
+    else if(!$('resultArea').classList.contains('hidden'))pov.state=quiz.passed?'passed':'failed';
+    else pov.state='quiz';
+  }
+  return pov;
+}
+setInterval(function(){
+  if(S.role!=='player')return;
+  if(S.status==='One-leg punishment'){
+    if(!UP.punishEndsAt)UP.punishEndsAt=Date.now()+60000;
+  }else UP.punishEndsAt=0;
+  var pov=upMyPov();
+  var sig=JSON.stringify(pov);
+  if(sig!==UP.povSent){
+    UP.povSent=sig;
+    send({type:'player-pov',team:S.myTeam,pov:pov});
+    var me=myTeamObj();if(me)me.pov=pov;
+    upScheduleRender();
+  }
+},600);
+/* ---------- host POV cards + notifications ---------- */
+function upPovStateText(t){
+  var pov=t.pov;
+  if(t.dq)return 'Disqualified';
+  if(!pov)return t.status||'In the lobby';
+  switch(pov.state){
+    case 'punish':return '🦵 One-leg punishment';
+    case 'level':return 'Level '+(pov.level)+' intro';
+    case 'quiz':return 'Level '+pov.level+' · Q'+pov.q+' of '+QUESTIONS.length+' · attempt '+(pov.attempts+1)+' of 2';
+    case 'passed':return '✅ Passed · heading to treasure';
+    case 'failed':return '❌ Quiz failed';
+    case 'codefail':return 'Code failed · return to Pavilion';
+    case 'treasure':return '🏆 TREASURE UNLOCKED';
+    case 'hunt':return 'In the hunt';
+    case 'countdown':return 'Hunt starting';
+    default:return t.status||'In the lobby';
+  }
+}
+function upRenderPov(){
+  var grid=$('povGrid');if(!grid||S.role!=='host')return;
+  var teams=sortedTeams();
+  if(!teams.length){
+    grid.innerHTML='<div class="lb-empty" style="border:1.5px dashed var(--line);border-radius:16px">Team POV cards appear here as teams join.</div>';
+    return;
+  }
+  grid.innerHTML='';
+  teams.forEach(function(t){
+    var pov=t.pov||{done:0,solved:0};
+    var p=t.powerId?powerById[t.powerId]:null;
+    var card=document.createElement('div');
+    card.className='pov-card'+(pov.state==='punish'?' punish':(pov.state==='passed'||pov.state==='treasure')?' done':'');
+    var punishLeft=pov.state==='punish'&&pov.punishEndsAt
+      ?' · <b data-punish-clock="'+esc(teamKey(t.name))+'">'+fmtClock((pov.punishEndsAt-Date.now())/1000)+'</b> left':'';
+    card.innerHTML='<div class="pov-name">'+esc(t.name)+
+      '<span class="chip gold">'+totalPoints(t)+' pts</span></div>'+
+      '<div class="pov-meta">'+esc(upPovStateText(t))+punishLeft+'<br>'+
+      'Progress: <b>'+(pov.done||0)+' / '+QUESTIONS.length+'</b> answered · <b>'+(pov.solved||0)+'</b> correct<br>'+
+      'Power: <b>'+(p?esc(p.name)+(t.powerUsed?' (used)':''):'none yet')+'</b></div>'+
+      '<div class="pov-prog"><i style="transform:scaleX('+Math.max(0,Math.min(1,(pov.done||0)/QUESTIONS.length))+')"></i></div>'+
+      '<div class="pov-actions"></div>';
+    var actions=card.querySelector('.pov-actions');
+    var talk=document.createElement('button');
+    talk.type='button';
+    var inPriv=!!(UP.privWith&&UP.privWith.name===t.name);
+    talk.className='btn small '+(inPriv?'danger':'ghost');
+    talk.textContent=inPriv?'End private call':'🎧 Talk privately';
+    talk.addEventListener('click',function(){upStartPriv(t)});
+    actions.appendChild(talk);
+    var mute=document.createElement('button');
+    mute.type='button';mute.className='btn small ghost';
+    var muted=!!UP.chatMuted[teamKey(t.name)];
+    mute.textContent=muted?'Unmute chat':'Mute chat';
+    mute.addEventListener('click',function(){
+      UP.chatMuted[teamKey(t.name)]=!muted;
+      send({type:'chat-mute',team:t.name,muted:!muted});
+      addLog('Host '+(!muted?'<strong>muted</strong>':'<strong>unmuted</strong>')+' <strong>'+esc(t.name)+'</strong> in chat.');
+      broadcastState();upScheduleRender();
+    });
+    actions.appendChild(mute);
+    grid.appendChild(card);
+  });
+}
+upRenderers.push(upRenderPov);
+/* punishment countdown text via rAF (text only, no layout) */
+var povClockLast=0;
+function povClockFrame(ts){
+  requestAnimationFrame(povClockFrame);
+  if(S.role!=='host'||ts-povClockLast<250)return;
+  povClockLast=ts;
+  Object.keys(S.teams).forEach(function(k){
+    var t=S.teams[k];
+    if(t.pov&&t.pov.state==='punish'&&t.pov.punishEndsAt){
+      var el=document.querySelector('[data-punish-clock="'+k+'"]');
+      if(el)el.textContent=fmtClock((t.punishEndsAt-Date.now())/1000);
+    }
+  });
+}
+requestAnimationFrame(povClockFrame);
+function upHostPovTransitions(team,pov){
+  var key=teamKey(team);
+  var prev=UP.prevState[key]||{done:0,state:''};
+  if(prev.done<4&&pov.done>=4)hostNotify('✅ '+team+' cleared Level 1','On to the hard riddles','good');
+  if(prev.done<8&&pov.done>=8)hostNotify('✅ '+team+' cleared Level 2','Level 3 now','good');
+  if(prev.done<12&&pov.done>=12)hostNotify('✅ '+team+' cleared Level 3','Mentor Level next — mentors step forward','good');
+  if(prev.done<16&&pov.done>=16)hostNotify('✅ '+team+' cleared Level 4 (Mentor Level)','The toughest level now','good');
+  if(prev.done<20&&pov.done>=20)hostNotify('✅ '+team+' cleared Level 5','All 20 questions done','good');
+  if(prev.state!=='punish'&&pov.state==='punish')
+    hostNotify('🦵 '+team+' failed both attempts','One-leg punishment — 1 minute','bad');
+  if(prev.state!==pov.state&&(pov.state==='passed'||pov.state==='failed'))
+    hostNotify((pov.state==='passed'?'✅ ':'❌ ')+team+(pov.state==='passed'?' PASSED the quiz':' FAILED the quiz'),
+      pov.solved+' / '+QUESTIONS.length+' correct',pov.state==='passed'?'good':'bad');
+  if(prev.state!=='treasure'&&pov.state==='treasure')
+    hostNotify('🏆 '+team+' UNLOCKED THE TREASURE!','','good');
+  UP.prevState[key]={done:pov.done||0,state:pov.state||''};
+}
+/* ---------- live race bar ---------- */
+function upRenderRace(){
+  var bar=$('raceBar');if(!bar)return;
+  var show=(S.role==='player'||S.role==='host'||S.role==='agent')&&S.phase==='quiz';
+  bar.hidden=!show;
+  if(!show)return;
+  var teams=sortedTeams().slice().sort(function(a,b){
+    return ((b.pov&&b.pov.done)||0)-((a.pov&&a.pov.done)||0);
+  });
+  var totalQ=(typeof QUESTIONS!=='undefined'&&QUESTIONS.length)||20;
+  $('raceLanes').innerHTML=teams.map(function(t){
+    var done=(t.pov&&t.pov.done)||0;
+    var isMe=S.role==='player'&&teamKey(t.name)===teamKey(S.myTeam);
+    return '<div class="race-lane'+(isMe?' me':'')+'"><span class="r-name">'+esc(t.name)+(isMe?' (you)':'')+'</span>'+
+      '<div class="race-track"><div class="race-fill" style="transform:scaleX('+Math.max(0.02,Math.min(1,done/totalQ))+')"></div></div>'+
+      '<span class="r-q">'+done+' / '+totalQ+'</span></div>';
+  }).join('')||'<div style="color:var(--muted);font-weight:700">Waiting for teams…</div>';
+}
+upRenderers.push(upRenderRace);
+/* ---------- host stage controls ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('[data-announce]'),function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.getAttribute('data-announce');
+    send({type:'announce-big',text:text});
+    showAnnounceBig(text);
+    addLog('Host announced: <strong>'+esc(text)+'</strong>');
+  });
+});
+$('countdownBtn').addEventListener('click',function(){
+  send({type:'countdown-chat'});
+  runChatCountdown();
+  addLog('Host started the <strong>10 → 0 countdown</strong>.');
+});
+$('pingBtn').addEventListener('click',function(){
+  send({type:'attention-ping'});
+  showPing();
+  addLog('Host sent an <strong>attention ping</strong>.');
+});
+$('podiumBtn').addEventListener('click',function(){
+  var top=sortedTeams().filter(function(t){return !t.dq}).slice(0,3)
+    .map(function(t){return {name:t.name,points:totalPoints(t)}});
+  send({type:'podium',top:top});
+  upShowPodium(top);
+  addLog('Host showed the <strong>results podium</strong>.');
+});
+function upShowPodium(top){
+  var medals=['🥇','🥈','🥉'];
+  $('podiumRows').innerHTML=(top&&top.length)?top.map(function(t,i){
+    return '<div class="podium-row'+(i===0?' first':'')+'"><span class="medal">'+medals[i]+'</span>'+
+      '<span class="p-name">'+esc(t.name)+'</span><span class="chip gold">'+t.points+' pts</span></div>';
+  }).join(''):'<p style="color:var(--muted)">No teams yet.</p>';
+  $('podiumOverlay').hidden=false;
+  confettiBurst(120);
+  tone(784,.2,'sine',.07);tone(988,.2,'sine',.07,.15);tone(1319,.34,'sine',.07,.3);
+}
+$('podiumCloseBtn').addEventListener('click',function(){$('podiumOverlay').hidden=true});
+function upRenderGrantSelect(){
+  var sel=$('grantTeamSelect');if(!sel||S.role!=='host')return;
+  var cur=sel.value;
+  var teams=sortedTeams();
+  var sig=teams.map(function(t){return t.name}).join('|');
+  if(sel.dataset.sig===sig)return;
+  sel.dataset.sig=sig;
+  sel.innerHTML=teams.length?teams.map(function(t){
+    return '<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>';
+  }).join(''):'<option value="">No teams yet</option>';
+  if(cur)sel.value=cur;
+}
+upRenderers.push(upRenderGrantSelect);
+function upApplyGrant(teamName,amount,reason,byLabel){
+  var t=S.teams[teamKey(teamName)];if(!t)return false;
+  t.bonusPoints=(t.bonusPoints||0)+amount;
+  addLog('<strong>'+esc(byLabel)+'</strong> granted <strong>'+esc(t.name)+'</strong> '+
+    (amount>=0?'+':'')+amount+' points'+(reason?' — '+esc(reason):'')+'.');
+  send({type:'points-blast',team:t.name,amount:amount,reason:reason||'',by:byLabel});
+  upShowPointsBlast(t.name,amount,reason);
+  broadcastState();renderAll();
+  return true;
+}
+function upShowPointsBlast(team,amount,reason){
+  showDrama((amount>=0?'+':'')+amount+' points to '+team+'!',
+    reason||'','var(--gold)',2400);
+  if(amount>0)confettiBurst(50);
+  tone(988,.18,'sine',.06);tone(1319,.24,'sine',.05,.13);
+}
+$('grantBtn').addEventListener('click',function(){
+  var team=$('grantTeamSelect').value;
+  var amount=Math.round(Number($('grantAmountInput').value)||0);
+  var reason=$('grantReasonInput').value.trim();
+  if(!team){toast('No team to grant points to yet.');return}
+  if(!amount){toast('Type a points amount first.');return}
+  $('grantReasonInput').value='';
+  upApplyGrant(team,amount,reason,'Host');
+});
+/* ---------- Secret Agents ---------- */
+$('joinAgentBtn').addEventListener('click',function(){
+  ensureAudio();showScreen('screen-agentgate');
+  setTimeout(function(){$('agentNameInput').focus()},350);
+});
+$('agentLobbyInput').addEventListener('input',function(){
+  this.value=this.value.toUpperCase().replace(/\s+/g,'');
+});
+$('agentJoinBtn').addEventListener('click',joinAsAgent);
+$('agentCodeInput').addEventListener('keydown',function(e){if(e.key==='Enter')joinAsAgent()});
+function joinAsAgent(){
+  if(UP.agentPending)return;
+  var name=$('agentNameInput').value.trim().replace(/\s+/g,' ');
+  var code=normalizeLobbyCode($('agentLobbyInput').value);
+  var agentCode=$('agentCodeInput').value.trim().toUpperCase();
+  if(name.length<2){$('agentError').textContent='Give your name first — only the host sees it.';return}
+  if(!code){$('agentError').textContent='Enter the lobby code from the host.';return}
+  if(hashCode(agentCode,29)!==AGENT_CODE_HASH){
+    $('agentError').textContent='That is not the Secret Agent code.';
+    var ci=$('agentCodeInput');ci.classList.remove('shake');void ci.offsetWidth;ci.classList.add('shake');
+    tone(180,.22,'sawtooth',.035);
+    return;
+  }
+  $('agentError').textContent='';
+  S.role='agent';UP.agentName=name;S.lobbyCode=code;S.teams={};S.effects=[];
+  S.phase='lobby';UP.agentAcked=false;
+  updateLobbyCodeUI();
+  var btn=$('agentJoinBtn');btn.disabled=true;btn.textContent='Finding lobby '+code+'…';
+  UP.agentPending={
+    retry:setInterval(sendAgentJoin,1500),
+    timeout:setTimeout(function(){
+      cancelAgentJoin('No lobby found with code '+code+'. Check the code, and make sure the host created the lobby first.');
+    },8000)
+  };
+  sendAgentJoin();
+  tone(392,.16,'sine',.05);tone(587,.2,'sine',.05,.12);
+}
+function sendAgentJoin(){
+  if(S.role!=='agent')return;
+  send({type:'agent-join',name:UP.agentName});
+}
+function finalizeAgentJoin(){
+  if(!UP.agentPending)return;
+  clearInterval(UP.agentPending.retry);clearTimeout(UP.agentPending.timeout);UP.agentPending=null;
+  UP.agentAcked=true;
+  var btn=$('agentJoinBtn');btn.disabled=false;btn.textContent='Slip into the lobby';
+  $('rolePill').hidden=false;$('rolePill').textContent='🕶 '+UP.agentName;
+  $('gameLayout').classList.remove('hidden');
+  updateLobbyCodeUI();
+  showScreen('screen-agent');
+  renderAll();upScheduleRender();
+  toast('You are in, Agent '+UP.agentName+'. The teams cannot see you.');
+}
+function cancelAgentJoin(message){
+  if(UP.agentPending){
+    clearInterval(UP.agentPending.retry);clearTimeout(UP.agentPending.timeout);UP.agentPending=null;
+  }
+  S.role=null;S.lobbyCode='';S.teams={};UP.agentAcked=false;
+  var btn=$('agentJoinBtn');btn.disabled=false;btn.textContent='Slip into the lobby';
+  $('rolePill').hidden=true;$('gameLayout').classList.add('hidden');
+  updateLobbyCodeUI();
+  if(message)$('agentError').textContent=message;
+}
+function upRenderHostAgents(){
+  var box=$('hostAgents');if(!box||S.role!=='host')return;
+  var agents=Object.keys(UP.agents).map(function(id){return UP.agents[id]});
+  if(!agents.length){box.innerHTML='<p style="color:var(--muted)">No Secret Agents yet.</p>';return}
+  box.innerHTML='';
+  agents.forEach(function(a){
+    var row=document.createElement('div');row.className='voice-team';
+    var online=Date.now()-(a.lastSeen||0)<20000;
+    row.innerHTML='<span class="dot '+(online?'live':'')+'"></span>'+
+      '<span class="name">🕶 '+esc(a.name)+'</span>'+
+      '<span class="v-state '+(a.muted?'muted':'on')+'">'+(a.muted?'Muted by you':'Active')+'</span>';
+    var muteBtn=document.createElement('button');
+    muteBtn.type='button';muteBtn.className='btn small ghost';
+    muteBtn.textContent=a.muted?'Unmute agent':'Mute agent';
+    muteBtn.addEventListener('click',function(){
+      a.muted=!a.muted;
+      voiceSend('voice-control',{to:a.id,action:'agent-mute',muted:a.muted});
+      addLog('Host '+(a.muted?'<strong>muted</strong>':'<strong>unmuted</strong>')+' Secret Agent <strong>'+esc(a.name)+'</strong>.');
+      broadcastState();upScheduleRender();
+    });
+    var removeBtn=document.createElement('button');
+    removeBtn.type='button';removeBtn.className='btn small danger';
+    removeBtn.textContent='Remove agent';
+    removeBtn.addEventListener('click',function(){
+      delete UP.agents[a.id];
+      send({type:'agent-removed',to:a.id});
+      voiceCloseAllFor(a.id);
+      addLog('Host <strong>removed</strong> Secret Agent <strong>'+esc(a.name)+'</strong>.');
+      broadcastState();upScheduleRender();
+    });
+    row.appendChild(muteBtn);row.appendChild(removeBtn);
+    box.appendChild(row);
+  });
+}
+upRenderers.push(upRenderHostAgents);
+/* agent dashboard */
+function upRenderAgent(){
+  var box=$('agentTeams');if(!box||S.role!=='agent')return;
+  var teams=sortedTeams();
+  if(!teams.length){
+    box.innerHTML='<p style="color:var(--muted)">No teams in the lobby yet.</p>';
+  }else{
+    box.innerHTML='';
+    teams.forEach(function(t){
+      var pov=t.pov||{done:0,solved:0};
+      var p=t.powerId?powerById[t.powerId]:null;
+      var row=document.createElement('div');row.className='agent-team';
+      var inPriv=!!(UP.privWith&&UP.privWith.name===t.name);
+      row.innerHTML='<div class="pov-name" style="font-weight:800;font-size:1.08rem">'+esc(t.name)+
+        ' <span class="chip gold">'+totalPoints(t)+' pts</span></div>'+
+        '<div class="pov-meta">'+esc(upPovStateText(t))+' · Progress <b>'+(pov.done||0)+' / '+QUESTIONS.length+'</b> · '+
+        'Power: <b>'+(p?esc(p.name)+(t.powerUsed?' (used)':''):'none yet')+'</b></div>'+
+        '<div class="pov-actions"></div>';
+      var actions=row.querySelector('.pov-actions');
+      var talk=document.createElement('button');
+      talk.type='button';talk.className='btn small '+(inPriv?'danger':'ghost');
+      talk.textContent=inPriv?'End private call':'🕶 Talk privately';
+      talk.addEventListener('click',function(){upStartPriv(t)});
+      var task=document.createElement('button');
+      task.type='button';task.className='btn small';
+      task.textContent='Send secret task';
+      task.addEventListener('click',function(){upOpenTaskForm(t)});
+      var grant=document.createElement('button');
+      grant.type='button';grant.className='btn small ghost';
+      grant.textContent='Grant points';
+      grant.addEventListener('click',function(){
+        var amt=prompt('How many points for '+t.name+'?','100');
+        if(amt===null)return;
+        amt=Math.round(Number(amt)||0);
+        if(!amt){toast('Type a points amount.');return}
+        var reason=prompt('Reason (optional)','Secret task complete')||'';
+        send({type:'agent-grant',team:t.name,amount:amt,reason:reason,agentName:UP.agentName});
+        toast('Sent to host to grant +'+amt+' to '+t.name+'.');
+      });
+      actions.appendChild(talk);actions.appendChild(task);actions.appendChild(grant);
+      box.appendChild(row);
+    });
+  }
+  upRenderAgentTasks();
+}
+upRenderers.push(upRenderAgent);
+function upOpenTaskForm(t){
+  UP.taskTeam=t.name;
+  $('agentTaskTitle').textContent='Secret task for '+t.name;
+  var sel=$('taskPowerSelect');
+  sel.innerHTML='<option value="">No superpower</option>'+POWERS.map(function(p){
+    return '<option value="'+p.id+'">'+esc(p.name)+'</option>';
+  }).join('');
+  $('agentTaskPanel').classList.remove('hidden');
+  $('agentTaskPanel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  setTimeout(function(){$('taskTextInput').focus()},250);
+}
+$('taskCancelBtn').addEventListener('click',function(){
+  $('agentTaskPanel').classList.add('hidden');UP.taskTeam=null;
+});
+$('taskSendBtn').addEventListener('click',function(){
+  if(!UP.taskTeam)return;
+  var text=$('taskTextInput').value.trim();
+  if(!text){toast('Type the secret task first.');return}
+  var secs=(Math.max(0,Number($('taskMinsInput').value)||0)*60)+
+    Math.max(0,Math.min(59,Number($('taskSecsInput').value)||0));
+  if(secs<10){toast('Give the task at least 10 seconds.');return}
+  var reveal=document.querySelector('input[name="taskReveal"]:checked').value==='reveal';
+  var task={id:'task'+Math.random().toString(36).slice(2,10),team:UP.taskTeam,text:text,
+    endsAt:Date.now()+secs*1000,rewardPower:$('taskPowerSelect').value||'',
+    rewardPoints:Math.max(0,Math.round(Number($('taskPointsInput').value)||0)),
+    reveal:reveal,status:'active',agentName:UP.agentName};
+  UP.tasks[task.id]=task;
+  /* team copy: mystery rewards are withheld from the team payload */
+  send({type:'agent-task',team:task.team,task:{id:task.id,text:task.text,endsAt:task.endsAt,
+    reveal:reveal,rewardPower:reveal?task.rewardPower:'',rewardPoints:reveal?task.rewardPoints:0}});
+  /* host copy: full details, host stays in control */
+  send({type:'agent-task-host',task:task});
+  $('agentTaskPanel').classList.add('hidden');
+  $('taskTextInput').value='';
+  toast('Secret task sent to '+task.team+'.');
+  upScheduleRender();
+});
+function upRenderAgentTasks(){
+  var box=$('agentTasks');if(!box||S.role!=='agent')return;
+  var tasks=Object.keys(UP.tasks).map(function(id){return UP.tasks[id]})
+    .sort(function(a,b){return b.endsAt-a.endsAt});
+  if(!tasks.length){
+    box.innerHTML='<p style="color:var(--muted)">No secret tasks yet — send one to a team above.</p>';
+    return;
+  }
+  box.innerHTML='';
+  tasks.forEach(function(task){
+    var p=task.rewardPower?powerById[task.rewardPower]:null;
+    var reward=[p?p.name:'',task.rewardPoints?('+'+task.rewardPoints+' pts'):''].filter(Boolean).join(' + ')||'no reward set';
+    var row=document.createElement('div');row.className='agent-task';
+    row.innerHTML='<b>'+esc(task.team)+'</b> — '+esc(task.text)+'<br>'+
+      '<span style="color:#cdbcf2;font-weight:700">Reward: '+esc(reward)+
+      (task.reveal?' (revealed)':' (mystery)')+'</span><br>'+
+      '<span data-task-clock="'+esc(task.id)+'"></span> · Status: <b>'+esc(task.status)+'</b>'+
+      '<div class="pov-actions"></div>';
+    if(task.status==='active'||task.status==='expired'){
+      var actions=row.querySelector('.pov-actions');
+      var done=document.createElement('button');
+      done.type='button';done.className='btn small';
+      done.textContent='✅ Task complete — grant reward';
+      done.addEventListener('click',function(){
+        task.status='complete';
+        send({type:'agent-task-complete',taskId:task.id,team:task.team,
+          rewardPower:task.rewardPower,rewardPoints:task.rewardPoints,
+          reveal:task.reveal,agentName:UP.agentName});
+        toast('Reward sent to host to grant to '+task.team+'.');
+        upScheduleRender();
+      });
+      var fail=document.createElement('button');
+      fail.type='button';fail.className='btn small ghost';
+      fail.textContent='Task failed';
+      fail.addEventListener('click',function(){
+        task.status='failed';
+        send({type:'agent-task-failed',taskId:task.id,team:task.team,agentName:UP.agentName});
+        upScheduleRender();
+      });
+      actions.appendChild(done);actions.appendChild(fail);
+    }
+    box.appendChild(row);
+  });
+}
+/* task countdowns (agent + team card) via rAF, text writes only */
+var taskClockLast=0;
+function taskClockFrame(ts){
+  requestAnimationFrame(taskClockFrame);
+  if(ts-taskClockLast<200)return;
+  taskClockLast=ts;
+  var now=Date.now();
+  if(UP.myTask){
+    var left=(UP.myTask.endsAt-now)/1000;
+    $('taskCardTimer').textContent=left>0?fmtClock(left):'TIME UP';
+    $('taskPillTimer').textContent=left>0?fmtClock(left):'TIME UP';
+    if(left<=0&&!UP.myTask.expiredSent){
+      UP.myTask.expiredSent=true;
+      send({type:'task-expired',taskId:UP.myTask.id,team:S.myTeam});
+      upTaskEnded('timeup');
+    }
+  }
+  Object.keys(UP.tasks).forEach(function(id){
+    var task=UP.tasks[id];
+    var el=document.querySelector('[data-task-clock="'+id+'"]');
+    if(el){
+      var l=(task.endsAt-now)/1000;
+      el.textContent=task.status==='active'?(l>0?'⏳ '+fmtClock(l)+' left':'⏰ Time up'):'';
+    }
+    if(S.role==='agent'&&task.status==='active'&&now>task.endsAt){
+      task.status='expired';
+      toast('Secret task for '+task.team+' expired.');
+      upScheduleRender();
+    }
+  });
+}
+requestAnimationFrame(taskClockFrame);
+var taskAutoDismiss=null;
+function upClearTaskAutoDismiss(){if(taskAutoDismiss){clearTimeout(taskAutoDismiss);taskAutoDismiss=null}}
+function upDismissTaskCard(){
+  upClearTaskAutoDismiss();
+  var card=$('taskCard');
+  card.classList.add('leaving');
+  setTimeout(function(){card.hidden=true;card.classList.remove('leaving')},260);
+  $('taskPill').hidden=true;
+  UP.myTask=null;
+}
+function upMinimizeTaskCard(){
+  $('taskCard').hidden=true;
+  $('taskPill').hidden=false;
+}
+function upTaskEnded(kind){
+  /* task finished on this team's screen: show result, ✕ removes it, auto-dismiss ~6s */
+  if(!UP.myTask)return;
+  UP.myTask.ended=kind;
+  if(kind==='timeup')$('taskCardTitle').textContent='⏰ Time up on your secret task';
+  if(kind==='complete'){$('taskCardTitle').textContent='✅ Secret task complete!';$('taskCardTimer').textContent='DONE'}
+  if(kind==='failed'){$('taskCardTitle').textContent='❌ Secret task failed';$('taskCardTimer').textContent='FAILED'}
+  $('taskCardFoot').textContent='Tap ✕ to remove this card.';
+  $('taskPill').hidden=true;
+  $('taskCard').hidden=false;
+  upClearTaskAutoDismiss();
+  taskAutoDismiss=setTimeout(upDismissTaskCard,6000);
+}
+$('taskCardClose').addEventListener('click',function(){
+  if(UP.myTask&&!UP.myTask.ended)upMinimizeTaskCard();
+  else upDismissTaskCard();
+});
+$('taskPill').addEventListener('click',function(){
+  $('taskPill').hidden=true;
+  $('taskCard').hidden=false;
+});
+function upShowTaskCard(task){
+  upClearTaskAutoDismiss();
+  UP.myTask={id:task.id,text:task.text,endsAt:task.endsAt,expiredSent:false,ended:null};
+  $('taskCardFoot').textContent='Complete it before the timer ends. The agent is watching…';
+  $('taskPill').hidden=true;
+  $('taskCardTitle').textContent='🕶 A Secret Agent has a task for you';
+  $('taskCardText').textContent=task.text;
+  if(task.reveal){
+    var p=task.rewardPower?powerById[task.rewardPower]:null;
+    var reward=[p?p.name:'',task.rewardPoints?('+'+task.rewardPoints+' points'):''].filter(Boolean).join(' + ');
+    $('taskCardReward').textContent=reward?'Reward: '+reward:'';
+  }else{
+    $('taskCardReward').textContent='Reward: 🎁 Mystery — complete the task to find out!';
+  }
+  $('taskCard').hidden=false;
+  tone(392,.18,'sine',.06);tone(587,.22,'sine',.05,.15);
+  if(navigator.vibrate)navigator.vibrate([90,50,90]);
+}
+function upHideTaskCard(){
+  upClearTaskAutoDismiss();
+  UP.myTask=null;
+  $('taskCard').hidden=true;
+  $('taskPill').hidden=true;
+}
+/* ---------- receive routing for upgrade messages ---------- */
+function upReceive(msg){
+  var type=msg.type||'';
+  /* host-state carries agents + chat mutes for everyone */
+  if(type==='host-state'){
+    if(msg.agents)UP.agents=msg.agents;
+    if(msg.chatMuted)UP.chatMuted=msg.chatMuted;
+    if(S.role==='agent'){
+      S.teams=msg.teams||S.teams;
+      if(Array.isArray(msg.effects))S.effects=msg.effects;
+      S.phase=msg.phase||S.phase;
+      if(typeof msg.huntEndsAt==='number'&&msg.huntEndsAt)S.baseHuntEndsAt=msg.huntEndsAt;
+      if(UP.agents[clientId]&&UP.agentPending)finalizeAgentJoin();
+      renderAll();upScheduleRender();
+    }
+    upScheduleRender();
+    return false; /* player flow continues as before */
+  }
+  if(type==='player-pov'){
+    var t=S.teams[teamKey(msg.team)];
+    if(t){t.pov=msg.pov}
+    if(S.role==='host'&&msg.pov)upHostPovTransitions(msg.team,msg.pov);
+    upScheduleRender();
+    return true;
+  }
+  if(type==='power-use'){
+    var p=powerById[msg.powerId];
+    var hitsMe=S.role==='player'&&msg.target&&teamKey(msg.target)===teamKey(S.myTeam);
+    if(hitsMe)showHitReveal(p?p.name:msg.powerId,msg.team);
+    else showDrama('⚡ '+msg.team+' used '+(p?p.name:msg.powerId).toUpperCase()+'!',
+      msg.target?'Target: '+msg.target:'',p?p.color:'var(--gold)',2000);
+    return false; /* existing host/player handling continues */
+  }
+  if(type==='chat'){upChatAdd(msg);return true}
+  if(type==='chat-delete'){
+    UP.chat=UP.chat.filter(function(c){return c.id!==msg.chatId});
+    upRenderChat();return true;
+  }
+  if(type==='chat-mute'){
+    UP.chatMuted[teamKey(msg.team)]=!!msg.muted;
+    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam))
+      toast(msg.muted?'The host muted your team in chat.':'The host unmuted your team in chat.');
+    upRenderChat();upScheduleRender();return true;
+  }
+  if(type==='announce-big'){showAnnounceBig(msg.text);return true}
+  if(type==='countdown-chat'){runChatCountdown();return true}
+  if(type==='attention-ping'){showPing();return true}
+  if(type==='podium'){upShowPodium(msg.top||[]);return true}
+  if(type==='points-blast'){upShowPointsBlast(msg.team,msg.amount,msg.reason);return true}
+  if(type==='agent-join'){
+    if(S.role==='host'){
+      var isNew=!UP.agents[msg.from];
+      UP.agents[msg.from]={id:msg.from,name:msg.name||'Agent',muted:!!(UP.agents[msg.from]&&UP.agents[msg.from].muted),lastSeen:Date.now()};
+      if(isNew){
+        addLog('Secret Agent <strong>'+esc(msg.name||'Agent')+'</strong> slipped into the lobby.');
+        hostNotify('🕶 Secret Agent joined',msg.name||'Agent','agent');
+        tone(392,.16,'sine',.05);
+      }
+      broadcastState();upScheduleRender();
+    }
+    return true;
+  }
+  if(type==='agent-removed'){
+    if(S.role==='agent'&&msg.to===clientId){
+      voiceLeave(true);
+      cancelAgentJoin('');
+      showScreen('screen-entry');
+      toast('The host removed you from the lobby.');
+    }
+    return true;
+  }
+  if(type==='agent-task'){
+    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam))upShowTaskCard(msg.task);
+    return true;
+  }
+  if(type==='agent-task-host'){
+    if(S.role==='host'&&msg.task){
+      UP.tasks[msg.task.id]=msg.task;
+      addLog('Secret Agent <strong>'+esc(msg.task.agentName||'')+'</strong> set a secret task for <strong>'+
+        esc(msg.task.team)+'</strong>'+(msg.task.reveal?'':' (mystery reward)')+'.');
+      hostNotify('🕶 Secret task set',msg.task.team+(msg.task.reveal?'':' · mystery reward'),'agent');
+    }
+    return true;
+  }
+  if(type==='agent-task-complete'){
+    if(S.role==='host'){
+      var task=UP.tasks[msg.taskId];
+      if(task)task.status='complete';
+      var team=S.teams[teamKey(msg.team)];
+      var p2=msg.rewardPower?powerById[msg.rewardPower]:null;
+      if(team&&p2){
+        team.powerId=p2.id;team.powerUsed=false;
+        send({type:'host-command',command:'give-power',team:team.name,powerId:p2.id});
+      }
+      if(team&&msg.rewardPoints)team.bonusPoints=(team.bonusPoints||0)+msg.rewardPoints;
+      var rewardText=[p2?p2.name:'',msg.rewardPoints?('+'+msg.rewardPoints+' points'):''].filter(Boolean).join(' + ');
+      addLog('Secret task complete — <strong>'+esc(msg.team)+'</strong> earned <strong>'+esc(rewardText||'the reward')+'</strong>.');
+      hostNotify('🕶 Secret task complete',msg.team+' earned '+(rewardText||'the reward'),'agent');
+      send({type:'reward-blast',team:msg.team,rewardText:rewardText,mystery:!msg.reveal});
+      upShowRewardBlast(msg.team,rewardText,!msg.reveal);
+      broadcastState();renderAll();
+    }
+    return true;
+  }
+  if(type==='reward-blast'){
+    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam))upTaskEnded('complete');
+    upShowRewardBlast(msg.team,msg.rewardText,msg.mystery);
+    return true;
+  }
+  if(type==='agent-task-failed'){
+    if(S.role==='host'){
+      var ft=UP.tasks[msg.taskId];if(ft)ft.status='failed';
+      addLog('Secret task for <strong>'+esc(msg.team)+'</strong> was marked failed by the agent.');
+      hostNotify('🕶 Secret task failed',msg.team,'agent');
+    }
+    if(S.role==='player'&&teamKey(msg.team)===teamKey(S.myTeam)){
+      upTaskEnded('failed');
+      toast('The Secret Agent marked your task as failed.');
+    }
+    return true;
+  }
+  if(type==='task-expired'){
+    if(S.role==='host'){
+      var et=UP.tasks[msg.taskId];if(et&&et.status==='active')et.status='expired';
+      hostNotify('⏰ Secret task expired',msg.team,'agent');
+      addLog('Secret task for <strong>'+esc(msg.team)+'</strong> ran out of time.');
+    }
+    if(S.role==='agent'&&UP.tasks[msg.taskId]&&UP.tasks[msg.taskId].status==='active'){
+      UP.tasks[msg.taskId].status='expired';
+      toast('Secret task for '+msg.team+' expired.');
+      upScheduleRender();
+    }
+    return true;
+  }
+  if(type==='agent-grant'){
+    if(S.role==='host'){
+      hostNotify('🕶 Agent granting points',msg.team+' +'+msg.amount,'agent');
+      upApplyGrant(msg.team,msg.amount,msg.reason,'Secret Agent');
+    }
+    return true;
+  }
+  if(type==='host-command'&&msg.command==='reset'){
+    UP.chat=[];UP.chatMuted={};UP.tasks={};upHideTaskCard();upRenderChat();
+    if(S.role==='agent'&&msg.newLobbyCode){
+      S.lobbyCode=msg.newLobbyCode;S.teams={};S.phase='lobby';
+      updateLobbyCodeUI();sendAgentJoin();
+      toast('The host reset the hunt — you slipped into the fresh lobby.');
+    }
+    upScheduleRender();
+    return false;
+  }
+  return false;
+}
+function upShowRewardBlast(team,rewardText,mystery){
+  showDrama('🕶 Secret task complete!',
+    team+' earned '+(rewardText||'a secret reward')+(mystery?' — mystery revealed!':''),
+    '#9a7bd8',2600);
+  confettiBurst(70);
+  tone(784,.18,'sine',.06);tone(1047,.24,'sine',.05,.14);
+}
+/* local power drama for the using team (others get it via power-use) */
+var _unleashPower=unleashPower;
+unleashPower=function(p,target){
+  var wasUsed=S.powerUsed;
+  _unleashPower(p,target);
+  if(!wasUsed&&S.powerUsed)
+    showDrama('⚡ '+S.myTeam+' used '+p.name.toUpperCase()+'!',
+      target?'Target: '+target:'',p.color,2000);
+};
+/* renderAll also refreshes upgrade panels (batched) */
+var _renderAll=renderAll;
+renderAll=function(){
+  _renderAll();
+  upScheduleRender();
+};
+setInterval(function(){if(S.role==='agent'&&UP.agentAcked)sendAgentJoin()},10000);
+function upInit(){
+  $('voiceMuteAllBtn').textContent='Mute broadcast to all';
+  $('voiceUnmuteAllBtn').textContent='Unmute broadcast';
+  var teamsLabel=document.querySelector('label[for="voiceTeamsVol"]');
+  if(teamsLabel)teamsLabel.textContent='Teams listening volume (your voice on their phones)';
+  var soundSub=document.querySelector('#soundPanel .sec-sub');
+  if(soundSub)soundSub.innerHTML='Tap <strong>Join voice</strong> in the bar below first. Only you speak to everyone — teams listen only. '+
+    'Mute the broadcast, set how loud your voice is on their phones, or talk to any single team privately from their card below.';
+  upRenderChat();
+  upScheduleRender();
+}
+
+voiceApplyMic();
+upInit();
 renderAll();
 })();
 </script>
