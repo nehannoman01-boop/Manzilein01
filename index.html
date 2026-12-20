@@ -2529,6 +2529,66 @@ function voiceOnHello(msg){
     voicePeerMeta(msg.from,'Host','host','cast');
   }
 }
+
+/* ---- audio smoothing: Opus speech tuning (SDP), sender caps, jitter ---- */
+function voiceTuneSdp(sdp){
+  try{
+    if(!sdp||sdp.indexOf('opus/48000')<0)return sdp;
+    var want={useinbandfec:'1',usedtx:'1',maxaveragebitrate:'32000',
+      stereo:'0','sprop-stereo':'0',minptime:'10'};
+    var lines=sdp.replace(/(\r\n|\n)+$/,'').split(/\r\n|\n/),out=[],inAudio=false,ptimeDone=false;
+    var opusPts={};
+    lines.forEach(function(l){
+      var m=l.match(/^a=rtpmap:(\d+) opus\/48000/i);
+      if(m)opusPts[m[1]]=true;
+    });
+    lines.forEach(function(l){
+      if(/^m=/.test(l)){inAudio=/^m=audio/.test(l);ptimeDone=false;out.push(l);
+        if(inAudio){out.push('a=ptime:20');ptimeDone=true}return}
+      if(inAudio&&/^a=ptime:/.test(l))return; /* replaced above */
+      var f=l.match(/^a=fmtp:(\d+) (.*)$/);
+      if(f&&opusPts[f[1]]){
+        var params={};
+        f[2].split(';').forEach(function(kv){
+          var i=kv.indexOf('=');if(i>0)params[kv.slice(0,i).trim()]=kv.slice(i+1).trim();
+        });
+        for(var k in want)params[k]=want[k];
+        var parts=[];for(var k2 in params)parts.push(k2+'='+params[k2]);
+        out.push('a=fmtp:'+f[1]+' '+parts.join(';'));return;
+      }
+      out.push(l);
+      var r=l.match(/^a=rtpmap:(\d+) opus\/48000/i);
+      if(r&&opusPts[r[1]]){
+        /* add fmtp only if the SDP has none for this payload type */
+        var has=lines.some(function(x){return x.indexOf('a=fmtp:'+r[1]+' ')===0});
+        if(!has){var parts=[];for(var k in want)parts.push(k+'='+want[k]);
+          out.push('a=fmtp:'+r[1]+' '+parts.join(';'))}
+      }
+    });
+    return out.join('\r\n')+'\r\n';
+  }catch(e){return sdp}
+}
+function voiceTuneSenders(p){
+  try{
+    if(!p||!p.pc||!p.pc.getSenders)return;
+    p.pc.getSenders().forEach(function(sender){
+      try{
+        if(!sender.getParameters||!sender.setParameters)return;
+        var params=sender.getParameters();
+        if(!params.encodings||!params.encodings.length)params.encodings=[{}];
+        params.encodings[0].maxBitrate=48000;
+        try{params.encodings[0].priority='high'}catch(e){}
+        try{params.encodings[0].networkPriority='high'}catch(e){}
+        var pr=sender.setParameters(params);
+        if(pr&&pr.catch)pr.catch(function(){});
+      }catch(e){}
+    });
+  }catch(e){}
+}
+function voiceTuneReceiver(receiver){
+  try{if(receiver&&'jitterBufferTarget' in receiver)receiver.jitterBufferTarget=80}catch(e){}
+  try{if(receiver&&'playoutDelayHint' in receiver)receiver.playoutDelayHint=0.08}catch(e){}
+}
 function voiceCreatePeer(p,initiator){
   if(p.pc||!V.joined)return;
   var pc;
@@ -2551,6 +2611,7 @@ function voiceCreatePeer(p,initiator){
       data:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate});
   };
   pc.ontrack=function(ev){
+    voiceTuneReceiver(ev.receiver);
     var stream=ev.streams&&ev.streams[0];
     if(!stream)return;
     if(!p.audio){
@@ -2568,8 +2629,9 @@ function voiceCreatePeer(p,initiator){
   };
   voiceApplyMic();
   if(initiator){
-    pc.createOffer().then(function(offer){return pc.setLocalDescription(offer)})
-    .then(function(){
+    pc.createOffer().then(function(offer){
+      return pc.setLocalDescription({type:offer.type,sdp:voiceTuneSdp(offer.sdp)});
+    }).then(function(){voiceTuneSenders(p);
       voiceSend('voice-signal',{to:p.id,channel:p.channel,kind:'offer',
         data:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});
     }).catch(function(){});
@@ -2586,8 +2648,9 @@ function voiceOnSignal(msg){
     p.pc.setRemoteDescription(new RTCSessionDescription(msg.data)).then(function(){
       voiceFlushIce(p);
       return p.pc.createAnswer();
-    }).then(function(answer){return p.pc.setLocalDescription(answer)})
-    .then(function(){
+    }).then(function(answer){
+      return p.pc.setLocalDescription({type:answer.type,sdp:voiceTuneSdp(answer.sdp)});
+    }).then(function(){voiceTuneSenders(p);
       voiceSend('voice-signal',{to:p.id,channel:channel,kind:'answer',
         data:{type:p.pc.localDescription.type,sdp:p.pc.localDescription.sdp}});
     }).catch(function(){});
@@ -2653,7 +2716,7 @@ function voiceApplyVolumes(){
     if(S.role==='host')vol=V.masterVol;
     else if(p.channel==='cast')vol=V.ownVol*V.teamsVol; /* host-set listening volume */
     else vol=V.ownVol;
-    p.audio.volume=Math.max(0,Math.min(1,vol));
+    p.audio.volume=Math.max(0,Math.min(1,vol*(p.duck==null?1:p.duck)));
   });
 }
 /* per-connection mic gating via replaceTrack (no renegotiation) */
@@ -2677,6 +2740,7 @@ function voiceApplyMic(){
         var want=voiceSenderOn(p)?V.track:null;
         if(senders[i].track!==want){
           try{senders[i].replaceTrack(want)}catch(e){}
+          voiceTuneSenders(p);
         }
       }
     }
@@ -2742,7 +2806,8 @@ function voiceJoin(){
   }
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
     navigator.mediaDevices.getUserMedia({audio:{
-        echoCancellation:true,noiseSuppression:true,autoGainControl:true
+        echoCancellation:true,noiseSuppression:true,autoGainControl:true,
+        channelCount:{ideal:1},sampleRate:{ideal:48000}
       },video:false}).then(finish).catch(function(){
       /* listen-only fallback: no mic, still hear the host */
       finish(null);
@@ -2946,8 +3011,30 @@ function voiceSpeakFrame(ts){
     V.localSpeaking=speaking;
     $('voiceDot').classList.toggle('speaking',speaking);
   }
+  /* echo guard: while the host broadcast is speaking on this device,
+     duck private-channel playback (host priority) so speaker output
+     cannot feed back into the mic; smooth fast-attack/slow-release */
+  var hostSpeaking=false;
+  if(S.role!=='host'){
+    Object.keys(V.peers).forEach(function(key){
+      var p=V.peers[key];
+      if(p.channel==='cast'&&p.role==='host'){
+        if(voiceLevel(p.analyser)>0.02)p.hangover=Date.now()+350;
+        if(Date.now()<p.hangover)hostSpeaking=true;
+      }
+    });
+  }
+  var duckChanged=false;
   Object.keys(V.peers).forEach(function(key){
     var p=V.peers[key];
+    if(p.channel==='priv'){
+      var target=hostSpeaking?0.35:1;
+      var cur=(p.duck==null?1:p.duck);
+      var rate=target<cur?0.5:0.12;
+      var next=cur+(target-cur)*rate;
+      if(Math.abs(next-target)<0.01)next=target;
+      if(Math.abs(next-cur)>0.005){p.duck=next;duckChanged=true}
+    }
     if(p.channel!=='priv')return;
     if(voiceLevel(p.analyser)>0.02)p.hangover=Date.now()+350;
     var sp=Date.now()<p.hangover;
@@ -2957,6 +3044,7 @@ function voiceSpeakFrame(ts){
       if(el)el.classList.toggle('speaking',sp);
     }
   });
+  if(duckChanged)voiceApplyVolumes();
 }
 requestAnimationFrame(voiceSpeakFrame);
 
